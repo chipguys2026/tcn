@@ -168,9 +168,11 @@ export function MenubarMenu({
 export function MenubarTrigger({
   children,
   disabled = false,
+  focusRing,
 }: {
   children: string
   disabled?: boolean
+  focusRing?: boolean
 }) {
   const bar = useBar(),
     item = useMenu(),
@@ -198,6 +200,7 @@ export function MenubarTrigger({
       selected={floating.open}
       styleSource="menubar"
       stylePart="MenubarTrigger"
+      focusRing={focusRing}
       onHoverChange={(hover) => {
         if (hover && bar.value) bar.setValue(item.value)
       }}
@@ -335,9 +338,11 @@ export function MenubarSub({ children }: PropsWithChildren) {
 export function MenubarSubTrigger({
   children,
   disabled = false,
+  focusRing,
 }: {
   children: string
   disabled?: boolean
+  focusRing?: boolean
 }) {
   const state = menu.useFloating()
   const parent = useSubParent(),
@@ -355,6 +360,7 @@ export function MenubarSubTrigger({
       disabled={disabled}
       styleSource="menubar"
       stylePart="MenubarSubTrigger"
+      focusRing={focusRing}
       width="100%"
       onKeyDown={(key) => {
         roving.onKeyDown(key)

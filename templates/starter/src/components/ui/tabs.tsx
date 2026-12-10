@@ -67,13 +67,20 @@ export function TabsTrigger({
   value,
   disabled = false,
   label = value,
-}: PropsWithChildren<{ value: string; label?: string; disabled?: boolean }>) {
+  focusRing,
+}: PropsWithChildren<{
+  value: string
+  label?: string
+  disabled?: boolean
+  focusRing?: boolean
+}>) {
   const tabs = useTabs()
   const roving = useRovingItem(value, disabled)
   return (
     <Pressable
       styleSource="tabs"
       stylePart="TabsTrigger"
+      focusRing={focusRing}
       {...roving}
       label={label}
       disabled={disabled}

@@ -30,6 +30,7 @@ export type MenuItemProps = {
   children: ReactNode
   id?: string
   disabled?: boolean
+  focusRing?: boolean
   onSelect?: () => void
   closeOnSelect?: boolean
   value?: string
@@ -71,6 +72,7 @@ export function createMenuFamily(
   function MenuItem({
     children,
     disabled = false,
+    focusRing,
     onSelect,
     closeOnSelect = true,
     value = menuText(children),
@@ -94,6 +96,7 @@ export function createMenuFamily(
         }}
         label={textValue}
         disabled={disabled}
+        focusRing={focusRing}
         onPress={() => {
           onSelect?.()
           if (closeOnSelect) state.setOpen(false)

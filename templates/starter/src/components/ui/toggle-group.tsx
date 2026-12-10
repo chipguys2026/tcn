@@ -66,7 +66,13 @@ export function ToggleGroupItem({
   children,
   disabled = false,
   label = value,
-}: PropsWithChildren<{ value: string; label?: string; disabled?: boolean }>) {
+  focusRing,
+}: PropsWithChildren<{
+  value: string
+  label?: string
+  disabled?: boolean
+  focusRing?: boolean
+}>) {
   const group = useGroup()
   const inactive = disabled || group.disabled
   const roving = useRovingItem(value, inactive)
@@ -74,6 +80,7 @@ export function ToggleGroupItem({
     <Pressable
       styleSource="toggle-group"
       stylePart="ToggleGroupItem"
+      focusRing={focusRing}
       {...roving}
       label={label}
       disabled={inactive}

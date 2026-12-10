@@ -41,10 +41,10 @@ Exports: `Command`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandItem`
 | Component | Props contract |
 | --- | --- |
 | Command | `PropsWithChildren<{ value?: string defaultValue?: string onValueChange?: (value: string) => void shouldFilter?: boolean loop?: boolean }>` |
-| CommandInput | `{ placeholder?: string autoFocus?: boolean value?: string onValueChange?: (value: string) => void }` |
+| CommandInput | `{ placeholder?: string autoFocus?: boolean focusRing?: boolean value?: string onValueChange?: (value: string) => void }` |
 | CommandList | `PropsWithChildren<{ height?: number }>` |
 | CommandEmpty | `{ children?: string }` |
-| CommandItem | `{ children: ReactNode value?: string textValue?: string keywords?: readonly string[] disabled?: boolean onSelect?: (value: string) => void }` |
+| CommandItem | `{ children: ReactNode value?: string textValue?: string keywords?: readonly string[] disabled?: boolean focusRing?: boolean onSelect?: (value: string) => void }` |
 | CommandGroup | `PropsWithChildren<{ heading?: string }>` |
 | CommandShortcut | `{ children: string }` |
 | CommandDialog | `FloatingRootProps` |
@@ -52,6 +52,8 @@ Exports: `Command`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandItem`
 ## State and interaction
 
 Focus stays in the search input while Up and Down change the active result. Enter invokes that result when enabled. Filtering matches every query word against item labels, values and keywords.
+
+`focusRing` defaults to `true` for the input and items. It only affects a control that receives focus; an active result stays highlighted while the input holds focus.
 
 The item infers its label from text in `children`, excluding `CommandShortcut`. Set `textValue` for a custom label component whose text is not passed as children, or to override the inferred label.
 

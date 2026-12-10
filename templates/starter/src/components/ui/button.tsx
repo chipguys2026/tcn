@@ -22,6 +22,7 @@ type SharedProps = {
   variant?: ButtonVariant
   disabled?: boolean
   autoFocus?: boolean
+  focusRing?: boolean
   onPress?: () => void
   onFocus?: () => void
   onBlur?: () => void
@@ -45,6 +46,7 @@ export function Button({
   variant = 'default',
   disabled = false,
   autoFocus = false,
+  focusRing = true,
   onPress,
   onFocus,
   onBlur,
@@ -78,7 +80,7 @@ export function Button({
     : children
   const styles = buttonStyles(theme, variant, !disabled && (hovered || pressed))
   const focusProps = getFocusProps({ onMouseDown })
-  useFocusRing(focusProps.ref, focused && !disabled, theme.ring)
+  useFocusRing(focusProps.ref, focusRing && focused && !disabled, theme.ring)
 
   useImperativeHandle(ref, () => handle, [handle])
 

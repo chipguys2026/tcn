@@ -219,10 +219,12 @@ export function QuestionnaireChoice({
   value,
   children,
   disabled = false,
+  focusRing,
 }: {
   value: string
   children: string
   disabled?: boolean
+  focusRing?: boolean
 }) {
   const q = useQuestionnaire(),
     item = useItem(),
@@ -233,6 +235,7 @@ export function QuestionnaireChoice({
         <Checkbox
           label={children}
           disabled={disabled}
+          focusRing={focusRing}
           checked={a.choices.includes(value)}
           onCheckedChange={(on) =>
             q.answer(item.name, {
@@ -246,7 +249,12 @@ export function QuestionnaireChoice({
           {children}
         </Checkbox>
       ) : (
-        <RadioGroupItem value={value} label={children} disabled={disabled} />
+        <RadioGroupItem
+          value={value}
+          label={children}
+          disabled={disabled}
+          focusRing={focusRing}
+        />
       )}
     </PartBox>
   )
@@ -254,9 +262,11 @@ export function QuestionnaireChoice({
 export function QuestionnaireInput({
   placeholder = 'Your response',
   label = 'Response',
+  focusRing,
 }: {
   placeholder?: string
   label?: string
+  focusRing?: boolean
 }) {
   const q = useQuestionnaire(),
     item = useItem(),
@@ -266,6 +276,7 @@ export function QuestionnaireInput({
       <Input
         label={label}
         placeholder={placeholder}
+        focusRing={focusRing}
         value={a.text}
         invalid={!!q.errors[item.name]}
         onValueChange={(text) => q.answer(item.name, { ...a, text })}
@@ -303,13 +314,18 @@ export function QuestionnaireActions({ children }: PropsWithChildren) {
     </PartBox>
   )
 }
-export function QuestionnairePrevious() {
+export function QuestionnairePrevious({
+  focusRing,
+}: {
+  focusRing?: boolean
+} = {}) {
   const q = useQuestionnaire()
   return (
     <Button
       variant="secondary"
       styleSource="questionnaire"
       stylePart="QuestionnairePrevious"
+      focusRing={focusRing}
       disabled={q.index === 0}
       onPress={() => q.navigate('previous')}
     >
@@ -317,12 +333,13 @@ export function QuestionnairePrevious() {
     </Button>
   )
 }
-export function QuestionnaireNext() {
+export function QuestionnaireNext({ focusRing }: { focusRing?: boolean } = {}) {
   const q = useQuestionnaire()
   return (
     <Button
       styleSource="questionnaire"
       stylePart="QuestionnaireNext"
+      focusRing={focusRing}
       disabled={q.index === q.items.length - 1}
       onPress={() => q.navigate('next')}
     >
@@ -330,13 +347,14 @@ export function QuestionnaireNext() {
     </Button>
   )
 }
-export function QuestionnaireSkip() {
+export function QuestionnaireSkip({ focusRing }: { focusRing?: boolean } = {}) {
   const q = useQuestionnaire()
   return (
     <Button
       variant="ghost"
       styleSource="questionnaire"
       stylePart="QuestionnaireSkip"
+      focusRing={focusRing}
       disabled={q.items[q.index]?.required || q.index === q.items.length - 1}
       onPress={() => q.navigate('skip')}
     >
@@ -344,12 +362,17 @@ export function QuestionnaireSkip() {
     </Button>
   )
 }
-export function QuestionnaireSubmit() {
+export function QuestionnaireSubmit({
+  focusRing,
+}: {
+  focusRing?: boolean
+} = {}) {
   const q = useQuestionnaire()
   return (
     <Button
       styleSource="questionnaire"
       stylePart="QuestionnaireSubmit"
+      focusRing={focusRing}
       disabled={q.index !== q.items.length - 1}
       onPress={() => q.navigate('submit')}
     >

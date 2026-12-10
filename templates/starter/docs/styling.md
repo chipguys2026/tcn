@@ -34,6 +34,18 @@ import { Button } from '@/components/ui/button'
 
 Here `save` is an application handler. Props differ by component; there is no kit-wide `styles` prop in this version. Consult the [component reference](ui/README.md) before passing overrides.
 
+### Focus rings
+
+Interactive controls that draw a focus ring accept `focusRing?: boolean`, which defaults to `true`. Set it to `false` to hide the outer ring on an individual control:
+
+```tsx
+<ResizableHandle focusRing={false} />
+```
+
+The control can still receive focus and respond to the keyboard. Its other feedback, such as the divider's focus color, a menu item's highlight, or an invalid editor's error outline, remains visible. A control does not need a `FocusScope` to show its ring; the scope manages Tab navigation and focus containment.
+
+On `InputGroup`, the prop controls the shared ring around its editors. Accessory buttons own their rings and take the prop separately.
+
 ## Change source defaults
 
 Theme palettes and shared component defaults live in `src/lib/ui/styles.ts`. The file groups defaults by component and also provides the Button variant color resolver used by Badge. Components import these values directly.

@@ -31,6 +31,7 @@ export type CheckboxProps = CheckboxStateProps &
     ref?: Ref<CheckboxHandle>
     disabled?: boolean
     autoFocus?: boolean
+    focusRing?: boolean
     onCheckedChange?: (checked: CheckedState) => void
   }
 const activationKeys = ['space'] as const
@@ -44,6 +45,7 @@ export function Checkbox({
   defaultChecked = false,
   disabled = false,
   autoFocus = false,
+  focusRing = true,
   onCheckedChange,
 }: CheckboxProps) {
   const componentStyle = useComponentStyles('checkbox')
@@ -79,7 +81,7 @@ export function Checkbox({
   useImperativeHandle(ref, () => handle, [handle])
   const focusProps = getFocusProps({ onMouseDown })
   const indicatorRef = useRef<BoxRenderable>(null)
-  useFocusRing(indicatorRef, focused && !disabled, theme.ring)
+  useFocusRing(indicatorRef, focusRing && focused && !disabled, theme.ring)
   const selected = state !== false
   const active = !disabled && (hovered || pressed)
   const indicator =

@@ -8,6 +8,7 @@ export type ToggleProps = PropsWithChildren<{
   onPressedChange?: (pressed: boolean) => void
   disabled?: boolean
   autoFocus?: boolean
+  focusRing?: boolean
 }>
 export function Toggle({
   pressed,

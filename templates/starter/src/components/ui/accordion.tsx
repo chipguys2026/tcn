@@ -95,7 +95,8 @@ export function AccordionItem({
 export function AccordionTrigger({
   children,
   label,
-}: PropsWithChildren<{ label: string }>) {
+  focusRing,
+}: PropsWithChildren<{ label: string; focusRing?: boolean }>) {
   const item = useItem()
   const group = useAccordion()
   const roving = useRovingItem(item.value, item.disabled, label)
@@ -106,6 +107,7 @@ export function AccordionTrigger({
     <Pressable
       styleSource="accordion"
       stylePart="AccordionTrigger"
+      focusRing={focusRing}
       {...roving}
       label={label}
       width="100%"

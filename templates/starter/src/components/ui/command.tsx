@@ -167,11 +167,13 @@ export function Command({
 export function CommandInput({
   placeholder = 'Type a command...',
   autoFocus = true,
+  focusRing,
   value,
   onValueChange,
 }: {
   placeholder?: string
   autoFocus?: boolean
+  focusRing?: boolean
   value?: string
   onValueChange?: (value: string) => void
 }) {
@@ -185,6 +187,7 @@ export function CommandInput({
       label="Search commands"
       placeholder={placeholder}
       autoFocus={autoFocus}
+      focusRing={focusRing}
       value={value ?? state.query}
       onValueChange={(next) => {
         if (value === undefined) state.setQuery(next)
@@ -249,6 +252,7 @@ type CommandItemProps = {
   textValue?: string
   keywords?: readonly string[]
   disabled?: boolean
+  focusRing?: boolean
   onSelect?: (value: string) => void
 }
 
@@ -304,6 +308,7 @@ export function CommandItem({
   value = textValue,
   keywords = [],
   disabled = false,
+  focusRing,
   onSelect,
 }: CommandItemProps) {
   const state = useCommand(),
@@ -338,7 +343,7 @@ export function CommandItem({
       label={textValue}
       disabled={disabled}
       tabStop={false}
-      ring={false}
+      focusRing={focusRing}
       selected={selected}
       onFocus={() => state.setActive(value)}
       onHoverChange={(hovered) => {

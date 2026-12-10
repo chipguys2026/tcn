@@ -69,6 +69,7 @@ export type ChartProps = {
   indexKey: string
   series?: string[]
   label?: string
+  focusRing?: boolean
   grid?: boolean
 }
 function Plot({
@@ -76,6 +77,7 @@ function Plot({
   indexKey,
   series,
   label = 'Chart',
+  focusRing = true,
   grid = true,
   kind,
   horizontal = false,
@@ -95,7 +97,7 @@ function Plot({
     size = useBoxSize(props.ref),
     keys = series ?? Object.keys(c.config),
     signature = keys.join('\u0000')
-  useFocusRing(props.ref, focus.focused, theme.ring)
+  useFocusRing(props.ref, focusRing && focus.focused, theme.ring)
   useLayoutEffect(() => {
     c.setDataset({
       data,

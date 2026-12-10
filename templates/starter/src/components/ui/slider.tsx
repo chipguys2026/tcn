@@ -21,6 +21,7 @@ export type SliderProps = {
   step?: number
   disabled?: boolean
   autoFocus?: boolean
+  focusRing?: boolean
   orientation?: 'horizontal' | 'vertical'
   width?: number | `${number}%`
   height?: number
@@ -32,6 +33,7 @@ function Thumb({
   orientation,
   disabled,
   autoFocus,
+  focusRing,
   onKeyDown,
   handleRef,
 }: {
@@ -41,6 +43,7 @@ function Thumb({
   orientation: 'horizontal' | 'vertical'
   disabled: boolean
   autoFocus: boolean
+  focusRing: boolean
   onKeyDown: (key: KeyEvent) => void
   handleRef: (handle: { focus: () => void }) => void
 }) {
@@ -49,7 +52,7 @@ function Thumb({
   const focus = useFocusable<BoxRenderable>({ id, label, disabled, autoFocus })
   const props = focus.getFocusProps()
   handleRef(focus.handle)
-  useFocusRing(props.ref, focus.focused && !disabled, theme.ring)
+  useFocusRing(props.ref, focusRing && focus.focused && !disabled, theme.ring)
   return (
     <box
       {...props}
@@ -89,6 +92,7 @@ export function Slider({
   step = 1,
   disabled = false,
   autoFocus = false,
+  focusRing = true,
   orientation = 'horizontal',
   width = orientation === 'horizontal' ? sliderDefaults.width : 1,
   height = orientation === 'vertical' ? sliderDefaults.height : 1,
@@ -291,6 +295,7 @@ export function Slider({
           orientation={orientation}
           disabled={disabled}
           autoFocus={autoFocus && index === 0}
+          focusRing={focusRing}
           onKeyDown={(event) => key(index, event)}
           handleRef={(handle) => {
             handles.current[index] = handle

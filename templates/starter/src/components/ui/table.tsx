@@ -66,11 +66,13 @@ export function TableRow({
   onSelect,
   label = 'Select row',
   disabled = false,
+  focusRing,
 }: PropsWithChildren<{
   selected?: boolean
   onSelect?: () => void
   label?: string
   disabled?: boolean
+  focusRing?: boolean
 }>) {
   const componentStyle = useComponentStyles('table')
 
@@ -99,6 +101,7 @@ export function TableRow({
             label={label}
             selected={selected}
             highlight={false}
+            focusRing={focusRing}
             onPress={onSelect}
             disabled={disabled}
           >

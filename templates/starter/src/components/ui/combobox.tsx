@@ -23,6 +23,7 @@ export function Combobox({
   searchPlaceholder = 'Search...',
   emptyText = 'No options found.',
   disabled = false,
+  focusRing,
   width = 34,
 }: {
   options: readonly ComboboxOption[]
@@ -33,6 +34,7 @@ export function Combobox({
   searchPlaceholder?: string
   emptyText?: string
   disabled?: boolean
+  focusRing?: boolean
   width?: number
 }) {
   const [selected, select] = useControllable(value, defaultValue, onValueChange)
@@ -42,10 +44,11 @@ export function Combobox({
       <PopoverTrigger
         label={placeholder}
         disabled={disabled}
+        focusRing={focusRing}
       >{`${options.find((option) => option.value === selected)?.label ?? placeholder} \uf0d7`}</PopoverTrigger>
       <PopoverContent width={width} height={15}>
         <Command defaultValue={selected}>
-          <CommandInput placeholder={searchPlaceholder} />
+          <CommandInput placeholder={searchPlaceholder} focusRing={focusRing} />
           <CommandList height={8}>
             <CommandEmpty>{emptyText}</CommandEmpty>
             {options.map((option) => (
@@ -54,6 +57,7 @@ export function Combobox({
                 value={option.value}
                 keywords={option.keywords}
                 disabled={option.disabled}
+                focusRing={focusRing}
                 onSelect={(next) => {
                   select(next)
                   setOpen(false)

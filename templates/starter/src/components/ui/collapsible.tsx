@@ -44,7 +44,8 @@ export function Collapsible({
 export function CollapsibleTrigger({
   children,
   label = 'Toggle details',
-}: PropsWithChildren<{ label?: string }>) {
+  focusRing,
+}: PropsWithChildren<{ label?: string; focusRing?: boolean }>) {
   const state = useCollapsible()
   const theme = useTheme()
   const componentStyle = useComponentStyles('collapsible')
@@ -80,6 +81,7 @@ export function CollapsibleTrigger({
       <Pressable
         styleSource="collapsible"
         stylePart="CollapsibleTrigger"
+        focusRing={focusRing}
         label={label}
         paddingX={1}
         disabled={state.disabled}

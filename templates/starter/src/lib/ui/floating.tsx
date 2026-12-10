@@ -68,16 +68,19 @@ export function createFloatingFamily(
     label = `Open ${name}`,
     disabled = false,
     openOnArrow = false,
+    focusRing,
   }: PropsWithChildren<{
     label?: string
     disabled?: boolean
     openOnArrow?: boolean
+    focusRing?: boolean
   }>) {
     const state = useFloating()
     return (
       <Pressable
         styleSource={styleSource}
         stylePart="Trigger"
+        focusRing={focusRing}
         ref={state.anchor}
         label={label}
         disabled={disabled}
@@ -148,6 +151,7 @@ export function createFloatingFamily(
     label = 'Close',
     onPress,
     autoFocus = false,
+    focusRing,
     stylePart,
     variant = 'ghost',
     icon,
@@ -155,6 +159,7 @@ export function createFloatingFamily(
     label?: string
     onPress?: () => void
     autoFocus?: boolean
+    focusRing?: boolean
     stylePart?: string
     variant?: ButtonVariant
     icon?: IconValue
@@ -182,6 +187,7 @@ export function createFloatingFamily(
           paddingX={icon && !children ? 1 : undefined}
           variant={variant}
           autoFocus={autoFocus}
+          focusRing={focusRing}
           onPress={close}
         />
       )
@@ -191,6 +197,7 @@ export function createFloatingFamily(
         styleSource={styleSource}
         stylePart={stylePart ?? 'Close'}
         autoFocus={autoFocus}
+        focusRing={focusRing}
         label={label}
         onPress={close}
       >

@@ -277,8 +277,10 @@ export function ToastAction(props: ButtonProps) {
 }
 export function ToastClose({
   label = 'Dismiss notification',
+  focusRing,
 }: {
   label?: string
+  focusRing?: boolean
 }) {
   const state = useToastState()
   return (
@@ -291,6 +293,7 @@ export function ToastClose({
       onPress={state.close}
       styleSource="toast"
       stylePart="ToastClose"
+      focusRing={focusRing}
     />
   )
 }

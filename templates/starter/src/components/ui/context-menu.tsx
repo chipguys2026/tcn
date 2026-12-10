@@ -31,11 +31,13 @@ export function ContextMenuTrigger({
   label = 'Open context menu',
   disabled = false,
   autoFocus = false,
+  focusRing,
   id,
 }: PropsWithChildren<{
   label?: string
   disabled?: boolean
   autoFocus?: boolean
+  focusRing?: boolean
   id?: string
 }>) {
   const state = menu.useFloating(),
@@ -46,6 +48,7 @@ export function ContextMenuTrigger({
       ref={state.anchor}
       styleSource="context-menu"
       stylePart="Trigger"
+      focusRing={focusRing}
       label={label}
       disabled={disabled}
       autoFocus={autoFocus}

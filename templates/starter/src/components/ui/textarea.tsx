@@ -54,6 +54,7 @@ type Common = {
   readOnly?: boolean
   invalid?: boolean
   autoFocus?: boolean
+  focusRing?: boolean
   onValueChange?: (value: string) => void
   onSubmit?: (value: string) => void
 }
@@ -73,6 +74,7 @@ export function Textarea({
   readOnly = false,
   invalid: invalidProp = false,
   autoFocus,
+  focusRing = true,
   value,
   defaultValue = '',
   onValueChange,
@@ -152,9 +154,10 @@ export function Textarea({
     }
   }
   const surface = useRef<BoxRenderable>(null)
+  const showRing = invalid || (focusRing && group?.focusRing !== false)
   useFocusRing(
     group?.surface ?? surface,
-    focus.focused && !disabled,
+    showRing && focus.focused && !disabled,
     invalid ? theme.destructive : theme.ring,
   )
   const surfaceStyle = textPadding(

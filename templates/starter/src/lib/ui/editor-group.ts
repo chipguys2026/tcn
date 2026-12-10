@@ -7,4 +7,5 @@ export const EditorGroupContext = createContext<{
   background: string
   disabled: boolean
   invalid: boolean
+  focusRing: boolean
 } | null>(null)

@@ -34,6 +34,7 @@ type SharedProps = {
   readOnly?: boolean
   invalid?: boolean
   autoFocus?: boolean
+  focusRing?: boolean
   onValueChange?: (value: string) => void
   onSubmit?: (value: string) => void
 }
@@ -55,6 +56,7 @@ export function Input({
   readOnly = false,
   invalid: invalidProp = false,
   autoFocus = false,
+  focusRing = true,
   value,
   defaultValue = '',
   onValueChange,
@@ -144,9 +146,10 @@ export function Input({
   }
 
   const surface = useRef<BoxRenderable>(null)
+  const showRing = invalid || (focusRing && group?.focusRing !== false)
   useFocusRing(
     group?.surface ?? surface,
-    focused && !disabled,
+    showRing && focused && !disabled,
     invalid ? theme.destructive : theme.ring,
   )
   // One surface owner: repainting the editor background would blend twice under disabled opacity.
