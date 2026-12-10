@@ -60,10 +60,12 @@ export function TooltipTrigger({
   children,
   label,
   disabled = false,
+  focusRing,
   onPress,
 }: PropsWithChildren<{
   label: string
   disabled?: boolean
+  focusRing?: boolean
   onPress?: () => void
 }>) {
   const state = useTooltip()
@@ -92,6 +94,7 @@ export function TooltipTrigger({
     <Pressable
       styleSource="tooltip"
       stylePart="TooltipTrigger"
+      focusRing={focusRing}
       ref={state.anchor}
       label={label}
       disabled={disabled}

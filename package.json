@@ -1,6 +1,6 @@
 {
   "name": "tcn",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Source-owned React and OpenTUI components and starter CLI.",
   "type": "module",
   "license": "MIT",

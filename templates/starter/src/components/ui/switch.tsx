@@ -10,6 +10,7 @@ export type SwitchProps = {
   onCheckedChange?: (checked: boolean) => void
   disabled?: boolean
   autoFocus?: boolean
+  focusRing?: boolean
   label: string
   id?: string
 }

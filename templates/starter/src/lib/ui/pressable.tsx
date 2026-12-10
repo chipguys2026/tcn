@@ -18,7 +18,7 @@ export type PressableProps = PropsWithChildren<{
   autoFocus?: boolean
   tabStop?: boolean
   selected?: boolean
-  ring?: boolean
+  focusRing?: boolean
   highlight?: boolean
   paddingX?: number
   paddingY?: number
@@ -41,7 +41,7 @@ export function Pressable({
   autoFocus,
   tabStop,
   selected = false,
-  ring = true,
+  focusRing = true,
   highlight = true,
   paddingX = 1,
   paddingY = 0,
@@ -75,7 +75,7 @@ export function Pressable({
   })
   const { onMouseDown, ...events } = press.handlers
   const props = focus.getFocusProps({ onMouseDown })
-  useFocusRing(props.ref, ring && focus.focused && !disabled, theme.ring)
+  useFocusRing(props.ref, focusRing && focus.focused && !disabled, theme.ring)
   useImperativeHandle(
     ref,
     () => ({ ...focus.handle, getNode: () => props.ref.current }),

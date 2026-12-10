@@ -21,6 +21,7 @@ export function ScrollArea({
   height = 8,
   orientation = 'vertical',
   focusable = true,
+  focusRing = true,
   label = 'Scroll area',
   ref,
 }: PropsWithChildren<{
@@ -28,6 +29,7 @@ export function ScrollArea({
   height?: number
   orientation?: 'horizontal' | 'vertical' | 'both'
   focusable?: boolean
+  focusRing?: boolean
   label?: string
   ref?: Ref<ScrollAreaHandle>
 }>) {
@@ -39,7 +41,7 @@ export function ScrollArea({
     disabled: !focusable,
   })
   const props = focus.getFocusProps()
-  useFocusRing(props.ref, focus.focused, theme.ring)
+  useFocusRing(props.ref, focusRing && focus.focused, theme.ring)
   useImperativeHandle(
     ref,
     () => ({

@@ -79,10 +79,12 @@ export function CodeBlockCopyButton({
   value,
   onCopy,
   onCopyError,
+  focusRing,
 }: {
   value: string
   onCopy?: () => void
   onCopyError?: (error: Error) => void
+  focusRing?: boolean
 }) {
   const renderer = useRenderer(),
     [copiedValue, setCopiedValue] = useState<string | null>(null)
@@ -98,6 +100,7 @@ export function CodeBlockCopyButton({
       icon={copied ? 'check' : undefined}
       styleSource="code-block"
       stylePart="CodeBlockCopyButton"
+      focusRing={focusRing}
       onPress={() => {
         const ok = renderer.copyToClipboardOSC52(value)
         setCopiedValue(ok ? value : null)
@@ -120,6 +123,7 @@ export function CodeBlockContent({
   highlightedLines = [],
   id,
   label = 'Code block',
+  focusRing = true,
 }: PropsWithChildren<{
   language?: string
   lineNumbers?: boolean
@@ -130,13 +134,14 @@ export function CodeBlockContent({
   highlightedLines?: number[]
   id?: string
   label?: string
+  focusRing?: boolean
 }>) {
   const styles = useComponentStyles('code-block'),
     theme = useTheme(),
     syntax = useSyntaxStyle(),
     focus = useFocusable<ScrollBoxRenderable>({ id, label }),
     focusProps = focus.getFocusProps()
-  useFocusRing(focusProps.ref, focus.focused, theme.ring)
+  useFocusRing(focusProps.ref, focusRing && focus.focused, theme.ring)
   const metrics = useMemo(() => {
     if (typeof children !== 'string') return { width: 1, gutter: 0 }
     const lines = children.split('\n')

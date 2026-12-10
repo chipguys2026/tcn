@@ -98,14 +98,15 @@ export function MessageScrollerViewport({
   children,
   label = 'Messages',
   id,
-}: PropsWithChildren<{ label?: string; id?: string }>) {
+  focusRing = true,
+}: PropsWithChildren<{ label?: string; id?: string; focusRing?: boolean }>) {
   const s = useScroller(),
     theme = useTheme(),
     styles = useComponentStyles('message-scroller'),
     focus = useFocusable<ScrollBoxRenderable>({ id, label }),
     props = focus.getFocusProps(),
     previous = useRef<Snapshot | null>(null)
-  useFocusRing(props.ref, focus.focused, theme.ring)
+  useFocusRing(props.ref, focusRing && focus.focused, theme.ring)
   useLayoutEffect(() => {
     s.viewport.current = props.ref.current
     return () => {
@@ -216,8 +217,10 @@ export function MessageScrollerItem({
 }
 export function MessageScrollerButton({
   children = 'Jump to latest',
+  focusRing,
 }: {
   children?: string
+  focusRing?: boolean
 }) {
   const s = useScroller()
   return (
@@ -229,7 +232,11 @@ export function MessageScrollerButton({
       alignItems="flex-end"
     >
       {!s.atBottom && (
-        <Button variant="secondary" onPress={s.scrollToBottom}>
+        <Button
+          variant="secondary"
+          onPress={s.scrollToBottom}
+          focusRing={focusRing}
+        >
           {children}
         </Button>
       )}

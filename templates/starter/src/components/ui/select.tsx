@@ -17,7 +17,12 @@ const [Context, useSelect] = createStrictContext<{
   anchor: React.RefObject<PressableHandle | null>
   labels: Map<string, string>
 }>('Select child')
-type ItemProps = { value: string; children?: string; disabled?: boolean }
+type ItemProps = {
+  value: string
+  children?: string
+  disabled?: boolean
+  focusRing?: boolean
+}
 function labelsIn(
   children: React.ReactNode,
   labels = new Map<string, string>(),
@@ -78,12 +83,18 @@ export function SelectTrigger({
   children,
   label = 'Choose an option',
   disabled = false,
-}: PropsWithChildren<{ label?: string; disabled?: boolean }>) {
+  focusRing,
+}: PropsWithChildren<{
+  label?: string
+  disabled?: boolean
+  focusRing?: boolean
+}>) {
   const state = useSelect()
   return (
     <Pressable
       styleSource="select"
       stylePart="SelectTrigger"
+      focusRing={focusRing}
       {...selectDefaults.trigger}
       ref={state.anchor}
       label={label}
@@ -147,6 +158,7 @@ export function SelectItem({
   value,
   children = value,
   disabled = false,
+  focusRing,
 }: ItemProps) {
   const state = useSelect()
   const roving = useRovingItem(value, disabled, children)
@@ -154,6 +166,7 @@ export function SelectItem({
     <Pressable
       styleSource="select"
       stylePart="SelectItem"
+      focusRing={focusRing}
       {...selectDefaults.item}
       {...roving}
       label={children}

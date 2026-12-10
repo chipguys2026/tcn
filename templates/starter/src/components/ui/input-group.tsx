@@ -32,11 +32,13 @@ export function InputGroup({
   width = '100%',
   disabled = false,
   invalid = false,
+  focusRing = true,
 }: PropsWithChildren<{
   width?: number | `${number}%`
   id?: string
   disabled?: boolean
   invalid?: boolean
+  focusRing?: boolean
 }>) {
   const surface = useRef<BoxRenderable>(null),
     theme = useTheme(),
@@ -91,6 +93,7 @@ export function InputGroup({
         background: String(appearance.backgroundColor),
         disabled,
         invalid,
+        focusRing,
       }}
     >
       <box

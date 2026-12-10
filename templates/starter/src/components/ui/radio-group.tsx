@@ -49,10 +49,12 @@ export function RadioGroupItem({
   value,
   label = value,
   disabled = false,
+  focusRing,
 }: {
   value: string
   label?: string
   disabled?: boolean
+  focusRing?: boolean
 }) {
   const group = useGroup()
   const inactive = disabled || group.disabled
@@ -61,6 +63,7 @@ export function RadioGroupItem({
     <Pressable
       styleSource="radio-group"
       stylePart="RadioGroupItem"
+      focusRing={focusRing}
       {...roving}
       label={label}
       disabled={inactive}

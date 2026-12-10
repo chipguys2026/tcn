@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-10
+
+- Allow `CommandItem` to compose with `CommandShortcut` for right-aligned hints and use `textValue` for custom searchable labels.
+- Add `focusRing?: boolean` to interactive controls so applications can hide the outer ring on individual controls without changing focus or keyboard behavior.
+
 ## 0.2.0 — 2026-11-10
 
 - Implement starter screens directly in route pages, organize feature code by responsibility and share Gallery/Tweak demos without cross-feature imports.

@@ -1,11 +1,16 @@
 import type { BoxRenderable, Renderable } from '@opentui/core'
-import { useKeyboard, useRenderer } from '@opentui/react'
+import { type TextProps, useKeyboard, useRenderer } from '@opentui/react'
 import {
   Children,
+  cloneElement,
+  createContext,
+  Fragment,
   isValidElement,
   type PropsWithChildren,
+  type ReactNode,
   type RefObject,
   useCallback,
+  useContext,
   useLayoutEffect,
   useRef,
   useState,
@@ -13,6 +18,7 @@ import {
 import { createStrictContext } from '@/lib/ui/create-context'
 import type { FloatingRootProps } from '@/lib/ui/floating'
 import { revealFocusedNode } from '@/lib/ui/focus/focus-scope'
+import { PartText } from '@/lib/ui/parts'
 import { Pressable, type PressableHandle } from '@/lib/ui/pressable'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { commandDefaults } from '@/lib/ui/styles'
@@ -20,7 +26,6 @@ import { useTheme } from '@/lib/ui/theme/use-theme'
 import { useControllable } from '@/lib/ui/use-controllable'
 import { Dialog, DialogContent } from './dialog'
 import { Input, type InputHandle } from './input'
-import { Kbd } from './kbd'
 
 type Entry = {
   value: string
@@ -53,6 +58,7 @@ const [Context, useCommand] = createStrictContext<{
   shouldFilter: boolean
   input: RefObject<InputHandle | null>
 }>('Command child')
+const CommandItemSelected = createContext(false)
 export function Command({
   children,
   value,
@@ -161,11 +167,13 @@ export function Command({
 export function CommandInput({
   placeholder = 'Type a command...',
   autoFocus = true,
+  focusRing,
   value,
   onValueChange,
 }: {
   placeholder?: string
   autoFocus?: boolean
+  focusRing?: boolean
   value?: string
   onValueChange?: (value: string) => void
 }) {
@@ -179,6 +187,7 @@ export function CommandInput({
       label="Search commands"
       placeholder={placeholder}
       autoFocus={autoFocus}
+      focusRing={focusRing}
       value={value ?? state.query}
       onValueChange={(next) => {
         if (value === undefined) state.setQuery(next)
@@ -237,38 +246,92 @@ export function CommandEmpty({
     </text>
   )
 }
-export function CommandItem({
-  children,
-  value = children,
-  keywords = [],
-  disabled = false,
-  onSelect,
-}: {
-  children: string
+type CommandItemProps = {
+  children: ReactNode
   value?: string
+  textValue?: string
   keywords?: readonly string[]
   disabled?: boolean
+  focusRing?: boolean
   onSelect?: (value: string) => void
-}) {
+}
+
+function commandItemText(children: ReactNode): string {
+  if (typeof children === 'string' || typeof children === 'number')
+    return String(children)
+
+  return Children.toArray(children)
+    .map((child) => {
+      if (isValidElement<PropsWithChildren>(child))
+        return child.type === CommandShortcut
+          ? ''
+          : commandItemText(child.props.children)
+      return typeof child === 'string' || typeof child === 'number'
+        ? String(child)
+        : ''
+    })
+    .filter(Boolean)
+    .join(' ')
+}
+
+function renderItemContent(children: ReactNode, fg: string): ReactNode {
+  const labelStyle = {
+    height: 1,
+    minWidth: 0,
+    flexShrink: 1,
+    wrapMode: 'none',
+    truncate: true,
+    fg,
+  } as const
+  return Children.map(children, (child) => {
+    if (typeof child === 'string' || typeof child === 'number')
+      return (
+        <PartText source="command" part="CommandItem.text" {...labelStyle}>
+          {String(child)}
+        </PartText>
+      )
+    if (isValidElement<PropsWithChildren>(child) && child.type === Fragment)
+      return <Fragment>{renderItemContent(child.props.children, fg)}</Fragment>
+    if (isValidElement<TextProps>(child) && child.type === 'text')
+      return cloneElement(child, {
+        ...labelStyle,
+        selectable: false,
+        ...child.props,
+      })
+    return child
+  })
+}
+
+export function CommandItem({
+  children,
+  textValue = commandItemText(children),
+  value = textValue,
+  keywords = [],
+  disabled = false,
+  focusRing,
+  onSelect,
+}: CommandItemProps) {
   const state = useCommand(),
-    ref = useRef<PressableHandle>(null)
+    ref = useRef<PressableHandle>(null),
+    theme = useTheme(),
+    selected = state.active === value
   const register = state.register
   const keywordsKey = keywords.join('\u0000')
   useLayoutEffect(
     () =>
       register({
         value,
-        label: children,
+        label: textValue,
         keywords: keywordsKey.split('\u0000'),
         disabled,
         select: onSelect,
         ref,
       }),
-    [register, value, children, keywordsKey, disabled, onSelect],
+    [register, value, textValue, keywordsKey, disabled, onSelect],
   )
   if (
     state.shouldFilter &&
-    !matches({ value, label: children, keywords }, state.query)
+    !matches({ value, label: textValue, keywords }, state.query)
   )
     return null
   return (
@@ -277,11 +340,11 @@ export function CommandItem({
       stylePart="CommandItem"
       {...commandDefaults.item}
       ref={ref}
-      label={children}
+      label={textValue}
       disabled={disabled}
       tabStop={false}
-      ring={false}
-      selected={state.active === value}
+      focusRing={focusRing}
+      selected={selected}
       onFocus={() => state.setActive(value)}
       onHoverChange={(hovered) => {
         if (hovered) state.setActive(value)
@@ -292,23 +355,27 @@ export function CommandItem({
         onSelect?.(value)
       }}
     >
-      {children}
+      {typeof children === 'string' ? (
+        children
+      ) : (
+        <CommandItemSelected value={selected}>
+          <box {...commandDefaults.itemContent}>
+            {renderItemContent(
+              children,
+              selected ? theme.primaryForeground : theme.foreground,
+            )}
+          </box>
+        </CommandItemSelected>
+      )}
     </Pressable>
   )
 }
 function hasMatch(children: React.ReactNode, query: string): boolean {
   return Children.toArray(children).some((child) => {
-    if (
-      !isValidElement<{
-        children?: React.ReactNode
-        value?: string
-        keywords?: string[]
-      }>(child)
-    )
-      return false
+    if (!isValidElement<CommandItemProps>(child)) return false
     if (child.type === CommandItem) {
       const label =
-        typeof child.props.children === 'string' ? child.props.children : ''
+        child.props.textValue ?? commandItemText(child.props.children)
       return matches(
         {
           value: child.props.value ?? label,
@@ -352,7 +419,18 @@ export function CommandGroup({
   )
 }
 export function CommandShortcut({ children }: { children: string }) {
-  return <Kbd>{children}</Kbd>
+  const selected = useContext(CommandItemSelected)
+  const theme = useTheme()
+  return (
+    <PartText
+      source="command"
+      part="CommandShortcut"
+      {...commandDefaults.shortcut}
+      fg={commandDefaults.shortcutForeground(theme, selected)}
+    >
+      {children}
+    </PartText>
+  )
 }
 export function CommandDialog({ children, ...props }: FloatingRootProps) {
   return (

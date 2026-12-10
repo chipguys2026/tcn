@@ -5,8 +5,107 @@ import { testRender } from '@opentui/react/test-utils'
 import { act, createRef, useState } from 'react'
 import { Button, type ButtonHandle } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { InputGroup, InputGroupInput } from '@/components/ui/input-group'
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from '@/components/ui/resizable'
+import { Toggle } from '@/components/ui/toggle'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
+
+test('a resize handle can hide and restore its ring without losing keyboard focus', async () => {
+  let setFocusRing: (value: boolean) => void = () => {}
+  const layouts: number[][] = []
+  function Fixture() {
+    const [focusRing, setRing] = useState<boolean | undefined>(undefined)
+    setFocusRing = setRing
+    return (
+      <box padding={2}>
+        <ResizablePanelGroup
+          width={28}
+          height={5}
+          onLayoutChange={(layout) => layouts.push(layout)}
+        >
+          <ResizablePanel>
+            <text>Navigation</text>
+          </ResizablePanel>
+          <ResizableHandle id="handle" autoFocus focusRing={focusRing} />
+          <ResizablePanel>
+            <text>Workspace</text>
+          </ResizablePanel>
+        </ResizablePanelGroup>
+      </box>
+    )
+  }
+  const setup = await testRender(
+    <ThemeProvider>
+      <Fixture />
+    </ThemeProvider>,
+    { width: 40, height: 12 },
+  )
+  try {
+    await act(async () => setup.renderOnce())
+    const focused = setup.renderer.currentFocusedRenderable
+    expect(focused?.id).toBe('handle')
+    expect(setup.captureCharFrame()).toContain('┌')
+
+    await act(async () => setFocusRing(false))
+    await setup.renderOnce()
+    expect(setup.captureCharFrame()).not.toContain('┌')
+    await act(async () => setup.mockInput.pressArrow('right'))
+    expect(layouts).toHaveLength(1)
+    expect(setup.renderer.currentFocusedRenderable).toBe(focused)
+
+    await act(async () => setFocusRing(true))
+    await setup.renderOnce()
+    expect(setup.captureCharFrame()).toContain('┌')
+    expect(setup.renderer.currentFocusedRenderable).toBe(focused)
+  } finally {
+    act(() => setup.renderer.destroy())
+  }
+})
+
+test('a toggle and an input group can suppress their focus rings without removing error feedback', async () => {
+  const changes: boolean[] = []
+  const setup = await testRender(
+    <ThemeProvider>
+      <FocusScope>
+        <box padding={2} gap={2} flexDirection="column">
+          <Toggle
+            label="Pin"
+            autoFocus
+            focusRing={false}
+            onPressedChange={(value) => changes.push(value)}
+          />
+          <InputGroup width={18} focusRing={false}>
+            <InputGroupInput id="group-editor" label="Search" />
+          </InputGroup>
+          <Input id="invalid-editor" invalid focusRing={false} width={18} />
+        </box>
+      </FocusScope>
+    </ThemeProvider>,
+    { width: 40, height: 12 },
+  )
+  const ringCount = () => setup.captureCharFrame().split('┌').length - 1
+  try {
+    await setup.renderOnce()
+    expect(ringCount()).toBe(1)
+    await act(async () => setup.mockInput.pressEnter())
+    expect(changes).toEqual([true])
+    await act(async () => setup.mockInput.pressTab())
+    await setup.renderOnce()
+    expect(setup.renderer.currentFocusedRenderable?.id).toBe('group-editor')
+    expect(ringCount()).toBe(1)
+    await act(async () => setup.mockInput.pressTab())
+    await setup.renderOnce()
+    expect(setup.renderer.currentFocusedRenderable?.id).toBe('invalid-editor')
+    expect(ringCount()).toBe(1)
+  } finally {
+    act(() => setup.renderer.destroy())
+  }
+})
 
 test('focus ring paints above a later sibling in a higher parent layer', async () => {
   const ref = createRef<ButtonHandle>()

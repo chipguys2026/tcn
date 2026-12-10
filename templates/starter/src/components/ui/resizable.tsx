@@ -197,12 +197,14 @@ export function ResizableHandle({
   disabled = false,
   withHandle = false,
   autoFocus = false,
+  focusRing = true,
 }: {
   id?: string
   label?: string
   disabled?: boolean
   withHandle?: boolean
   autoFocus?: boolean
+  focusRing?: boolean
 }) {
   const group = useGroup(),
     index = useIndex(),
@@ -217,7 +219,7 @@ export function ResizableHandle({
   })
   const props = focus.getFocusProps(),
     box = useBoxSize(props.ref)
-  useFocusRing(props.ref, focus.focused && !inactive, theme.ring)
+  useFocusRing(props.ref, focusRing && focus.focused && !inactive, theme.ring)
   const drag = useRef<{
     coordinate: number
     value: number
