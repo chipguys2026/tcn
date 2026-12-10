@@ -32,9 +32,11 @@ import { Combobox } from '@/components/ui/combobox'
 import {
   Command,
   CommandEmpty,
+  CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
+  CommandShortcut,
 } from '@/components/ui/command'
 import {
   Dialog,
@@ -724,6 +726,98 @@ test('command filters, navigates enabled results and runs the selected action wi
     expect(setup.captureCharFrame()).toContain('No results found.')
     await act(async () => setup.mockInput.pressEnter())
     expect(selected).toHaveLength(1)
+  } finally {
+    setup.destroy()
+  }
+})
+test('command shortcuts align at the right edge and share the row click target', async () => {
+  const selected: string[] = []
+  const setup = await render(
+    <Command>
+      <CommandInput />
+      <CommandList>
+        <CommandItem onSelect={(value) => selected.push(value)}>
+          <text>Focus the assistant panel</text>
+          <CommandShortcut>F7</CommandShortcut>
+        </CommandItem>
+        <CommandItem onSelect={(value) => selected.push(value)}>
+          Cost
+          <CommandShortcut>Ctrl+F8</CommandShortcut>
+        </CommandItem>
+      </CommandList>
+    </Command>,
+    'light',
+    25,
+  )
+  try {
+    const input = setup.renderer.currentFocusedRenderable
+    const lines = setup.captureCharFrame().split('\n')
+    const focusRow = lines.find((line) => line.includes('Focus')) ?? ''
+    const costY = lines.findIndex((line) => line.includes('Cost'))
+    const costRow = lines[costY] ?? ''
+    expect(focusRow.trimEnd()).toEndWith('F7')
+    expect(costRow.trimEnd()).toEndWith('Ctrl+F8')
+    expect(focusRow.trimEnd()).toHaveLength(costRow.trimEnd().length)
+    expect(focusRow).toContain('...')
+    await act(async () => setup.mockInput.pressKey('F7'))
+    expect(selected).toEqual([])
+
+    for (const x of [
+      costRow.indexOf('Cost'),
+      costRow.indexOf('Cost') + 'Cost'.length + 1,
+      costRow.indexOf('Ctrl+F8'),
+    ]) {
+      await act(async () => setup.mockMouse.moveTo(x, costY))
+      await setup.renderOnce()
+      await act(async () => setup.mockMouse.click(x, costY))
+    }
+    expect(selected).toEqual(['Cost', 'Cost', 'Cost'])
+    expect(setup.renderer.currentFocusedRenderable).toBe(input)
+  } finally {
+    setup.destroy()
+  }
+})
+test('command JSX labels and group headings filter without shortcut text', async () => {
+  const selected: string[] = []
+  const setup = await render(
+    <Command>
+      <CommandInput />
+      <CommandList>
+        <CommandEmpty />
+        <CommandGroup heading="Actions">
+          <CommandItem
+            value="assistant"
+            textValue="Focus Assistant"
+            keywords={['panel']}
+            onSelect={(value) => selected.push(value)}
+          >
+            <text>Assistant</text>
+            <CommandShortcut>F7</CommandShortcut>
+          </CommandItem>
+          <CommandItem value="cost">
+            Cost
+            <CommandShortcut>F7</CommandShortcut>
+          </CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </Command>,
+  )
+  try {
+    await act(async () => setup.mockInput.typeText('F7'))
+    await setup.renderOnce()
+    expect(setup.captureCharFrame()).toContain('No results found.')
+    expect(setup.captureCharFrame()).not.toContain('Actions')
+    await act(async () => {
+      setup.mockInput.pressKey('BACKSPACE')
+      setup.mockInput.pressKey('BACKSPACE')
+      setup.mockInput.typeText('focus assistant panel')
+    })
+    await setup.renderOnce()
+    expect(setup.captureCharFrame()).toContain('Actions')
+    expect(setup.captureCharFrame()).toContain('Assistant')
+    expect(setup.captureCharFrame()).not.toContain('No results found.')
+    await act(async () => setup.mockInput.pressEnter())
+    expect(selected).toEqual(['assistant'])
   } finally {
     setup.destroy()
   }

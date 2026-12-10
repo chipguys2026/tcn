@@ -183,6 +183,26 @@ export const collapsibleDefaults = { content: { paddingLeft: 0 } } as const
 export const commandDefaults = {
   list: { width: '100%' },
   item: { width: '100%' },
+  itemContent: {
+    width: '100%',
+    minWidth: 0,
+    flexShrink: 1,
+    flexDirection: 'row',
+    gap: 1,
+    overflow: 'hidden',
+  },
+  shortcut: {
+    marginLeft: 'auto',
+    maxWidth: '100%',
+    flexShrink: 0,
+    height: 1,
+    wrapMode: 'none',
+    truncate: true,
+  },
+  shortcutForeground: (theme: ThemeTokens, selected: boolean) =>
+    selected
+      ? blend(theme.primaryForeground, theme.primary, 0.12)
+      : theme.mutedForeground,
 } as const
 
 // Dropdown Menu

@@ -458,7 +458,7 @@ parts.command = [
     (name) => piece(name, [`command/${name}`]),
   ),
   piece('CommandSeparator', ['separator/Separator']),
-  piece('CommandShortcut', ['kbd/Kbd']),
+  piece('CommandShortcut', ['command/CommandShortcut']),
   piece('CommandDialog', ['dialog/Content'], true),
 ]
 parts.combobox = [
@@ -670,13 +670,15 @@ export function PiecePreview({
           <CommandEmpty />
           {selected.name !== 'CommandEmpty' && (
             <CommandGroup heading="Actions">
-              <CommandItem onSelect={report}>Create project</CommandItem>
+              <CommandItem onSelect={report}>
+                Create project
+                <CommandShortcut>Ctrl+N</CommandShortcut>
+              </CommandItem>
               <CommandItem onSelect={report}>Open settings</CommandItem>
               <CommandItem disabled>Unavailable action</CommandItem>
             </CommandGroup>
           )}
           <CommandSeparator />
-          <CommandShortcut>Enter</CommandShortcut>
         </CommandList>
       </>
     )

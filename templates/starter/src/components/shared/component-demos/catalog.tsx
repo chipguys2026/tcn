@@ -43,6 +43,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  CommandShortcut,
 } from '@/components/ui/command'
 import {
   DropdownMenu,
@@ -164,9 +165,11 @@ function CommandDemo({ report }: DemoProps) {
             onSelect={report}
           >
             Create project
+            <CommandShortcut>Ctrl+N</CommandShortcut>
           </CommandItem>
           <CommandItem value="settings" onSelect={report}>
             Open settings
+            <CommandShortcut>F8</CommandShortcut>
           </CommandItem>
           <CommandItem value="disabled" disabled>
             Unavailable action
