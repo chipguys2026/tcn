@@ -1,5 +1,10 @@
 # Changelog
 
+## TCN 0.3.0 — 2026-12-10
+
+- Compose `CommandItem` with right-aligned `CommandShortcut` hints. Search uses the label, value and keywords; hints are display-only.
+- Set `focusRing={false}` on interactive controls, such as `ResizableHandle`, to hide the outer focus ring while keeping keyboard interaction and other feedback.
+
 ## TCN 0.2.0 — 2026-11-10
 
 - Implement screens directly in route pages and group feature code by responsibility, with shared Gallery/Tweak demos.
