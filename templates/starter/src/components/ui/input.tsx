@@ -1,9 +1,4 @@
-import type {
-  BoxRenderable,
-  InputRenderable,
-  KeyEvent,
-  PasteEvent,
-} from '@opentui/core'
+import type { InputRenderable, KeyEvent } from '@opentui/core'
 import {
   type Ref,
   useContext,
@@ -13,12 +8,12 @@ import {
   useRef,
   useState,
 } from 'react'
-import { EditorGroupContext } from '@/lib/ui/editor-group'
+import { EditorGroupContext, useEditorSurface } from '@/lib/ui/editor-group'
+import { createFocusRing } from '@/lib/ui/focus/focus-ring'
 import {
   type FocusableHandle,
   useFocusable,
 } from '@/lib/ui/focus/use-focusable'
-import { createFocusRing, useFocusRing } from '@/lib/ui/focus-ring'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { inputDefaults } from '@/lib/ui/styles'
 import { useTheme } from '@/lib/ui/theme/use-theme'
@@ -138,20 +133,14 @@ export function Input({
     }
   }
 
-  function onPaste(event: PasteEvent) {
-    if (disabled || readOnly) {
-      event.preventDefault()
-      event.stopPropagation()
-    }
-  }
-
-  const surface = useRef<BoxRenderable>(null)
-  const showRing = invalid || (focusRing && group?.focusRing !== false)
-  useFocusRing(
-    group?.surface ?? surface,
-    showRing && focused && !disabled,
-    invalid ? theme.destructive : theme.ring,
-  )
+  const { surface, onPaste } = useEditorSurface({
+    group,
+    focused: focused,
+    disabled,
+    invalid,
+    focusRing,
+    readOnly,
+  })
   // One surface owner: repainting the editor background would blend twice under disabled opacity.
   return (
     <box

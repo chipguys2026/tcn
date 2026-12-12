@@ -2,18 +2,18 @@
 
 ## Project overview
 
-This terminal application uses Bun, React and OpenTUI. `src/main.tsx` starts the renderer; `src/app/layout.tsx` supplies theme and focus. TCN components are local source owned by this project. Gallery and Tweak are removable development tools.
+This terminal application uses Bun, React and OpenTUI. `start()` from `tcn-router` starts the renderer; `src/app/layout.tsx` supplies theme and focus. TCN components are local source owned by this project. Gallery and Tweak are removable development tools.
 
 ## Project structure
 
 - `src/app/`: screens, layouts, loading and error handling. Implement screens directly in `page.tsx`.
 - `src/features/<name>/`: business components, data access, hooks, schemas, stores, types and utilities owned by a feature.
 - `src/components/ui/`: reusable TCN controls.
-- `src/components/shared/`: shared application components and optional component demos.
+- `src/components/`: shared application components and optional component demos.
 - `src/api/`, `hooks/`, `schemas/`, `stores/`, `types/`, `utils/`: global code, created only when needed.
-- `src/lib/`: integrations and supporting systems. `src/lib/ui/styles.ts` owns shared palettes/defaults.
-- `src/router/`: routing implementation and generated manifest.
-- `tests/`, `docs/`, `scripts/`: verification, documentation and tooling.
+- `src/lib/`: integrations and supporting systems. `src/lib/ui/theme/colors.ts` owns colors and `src/lib/ui/styles.ts` owns defaults.
+- `tcn-router`: runtime and tooling package. Generated files live under ignored `.tcn-router/`.
+- `tests/`, `docs/`: verification, documentation and tooling.
 
 See [project structure](docs/project-structure.md), [feature development](docs/features.md) and [architecture](docs/architecture.md).
 
@@ -25,7 +25,7 @@ Run from this application's root:
 | --- | --- |
 | `bun install` | Install dependencies. |
 | `bun run dev` | Watch source, generate routes and restart. |
-| `bun run start` | Generate routes and run once. |
+| `bun run start` | Run the production build. |
 | `bun run routes:generate` | Regenerate the route manifest. |
 | `bun run typecheck` | Generate routes and check TypeScript. |
 | `bun run lint` | Check formatting and lint. |
@@ -34,7 +34,6 @@ Run from this application's root:
 | `bun test tests/components/button.test.tsx` | Run a focused suite. |
 | `bun run check` | Run types, lint and tests. |
 | `bun run build` | Generate routes, typecheck and build. |
-| `bun run start:prod` | Run `dist/main.js` with Bun. |
 
 ## Coding conventions
 

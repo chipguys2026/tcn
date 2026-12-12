@@ -26,7 +26,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
-import { boundedSize } from '@/lib/ui/overlay-sizing'
+import { boundedSize } from '@/lib/ui/overlay/sizing'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
 
 function all(node: Renderable): Renderable[] {

@@ -68,20 +68,24 @@ export async function publishRelease(
   notes: string,
 ) {
   validateReleaseContext(context, info)
-  const expected = [info.file, 'SHA256SUMS', 'release.json']
+  const expected = [info.file, info.router.file, 'SHA256SUMS', 'release.json']
   if (
-    assets.length !== 3 ||
-    new Set(assets.map((a) => a.name)).size !== 3 ||
+    assets.length !== expected.length ||
+    new Set(assets.map((a) => a.name)).size !== expected.length ||
     expected.some((name) => !assets.some((a) => a.name === name))
   )
-    throw new Error('Expected exactly the tarball, SHA256SUMS and release.json')
+    throw new Error('Expected both tarballs, SHA256SUMS and release.json')
   const tar = assets.find((a) => a.name === info.file),
+    router = assets.find((a) => a.name === info.router.file),
     sum = assets.find((a) => a.name === 'SHA256SUMS')
   if (
     !tar ||
     !sum ||
+    !router ||
+    sha256(router.bytes) !== info.router.sha256 ||
     sha256(tar.bytes) !== info.sha256 ||
-    Buffer.from(sum.bytes).toString() !== `${info.sha256}  ${info.file}\n`
+    Buffer.from(sum.bytes).toString() !==
+      `${info.sha256}  ${info.file}\n${info.router.sha256}  ${info.router.file}\n`
   )
     throw new Error('Release payload checksum mismatch')
   const root = `/repos/${context.repository}`,

@@ -11,6 +11,7 @@ import {
   useRef,
 } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { PartBox, PartText } from '@/lib/ui/parts'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { sidebarDefaults } from '@/lib/ui/styles'
@@ -366,7 +367,7 @@ export function SidebarMenuButton({
       : { children: Array.from(name)[0] ?? '•', label: name }
     : typeof children === 'string'
       ? { children, icon, label }
-      : { icon: icon ?? 'folder', label: name }
+      : { icon: icon ?? fa.folder, label: name }
   return (
     <Button
       variant={isActive ? 'secondary' : 'ghost'}
@@ -497,7 +498,7 @@ export function SidebarTrigger({
     <Button
       variant="ghost"
       {...props}
-      icon="menu"
+      icon={fa.bars}
       label={label}
       ref={state.trigger}
       onPress={() => {

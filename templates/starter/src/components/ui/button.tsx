@@ -1,11 +1,8 @@
-import { type BoxRenderable, TextAttributes } from '@opentui/core'
+import { TextAttributes } from '@opentui/core'
 import { type Ref, useImperativeHandle } from 'react'
-import {
-  type FocusableHandle,
-  useFocusable,
-} from '@/lib/ui/focus/use-focusable'
-import { useFocusRing } from '@/lib/ui/focus-ring'
-import { type IconValue, resolveIcon } from '@/lib/ui/icons'
+import { useFocusRing } from '@/lib/ui/focus/focus-ring'
+import type { FocusableHandle } from '@/lib/ui/focus/use-focusable'
+import type { IconGlyph } from '@/lib/ui/icons'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import {
   type ButtonVariant,
@@ -13,7 +10,7 @@ import {
   buttonStyles,
 } from '@/lib/ui/styles'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { usePress } from '@/lib/ui/use-press'
+import { usePressable } from '@/lib/ui/use-press'
 
 export type ButtonHandle = FocusableHandle
 type SharedProps = {
@@ -33,8 +30,8 @@ type SharedProps = {
 }
 export type ButtonProps = SharedProps &
   (
-    | { children: string; icon?: IconValue; label?: string }
-    | { children?: never; icon: IconValue; label: string }
+    | { children: string; icon?: IconGlyph; label?: string }
+    | { children?: never; icon: IconGlyph; label: string }
   )
 
 export function Button({
@@ -57,29 +54,27 @@ export function Button({
 }: ButtonProps) {
   const componentStyle = useComponentStyles(styleSource)
 
-  const { hovered, pressed, cancelPress, handlers } = usePress<BoxRenderable>({
-    disabled,
-    onPress,
-  })
-  const { onMouseDown, ...pressProps } = handlers
   const theme = useTheme()
   const name = label ?? children ?? ''
-  const { focused, handle, getFocusProps } = useFocusable<BoxRenderable>({
+  const {
+    hovered,
+    pressed,
+    focused,
+    handle,
+    props: focusProps,
+    events: pressProps,
+  } = usePressable({
     id,
-    label: name,
-    disabled,
     autoFocus,
+    disabled,
+    onPress,
     onFocus,
-    onBlur: () => {
-      cancelPress()
-      onBlur?.()
-    },
+    onBlur,
+    label: name,
   })
-  const content = icon
-    ? `${resolveIcon(icon)}${children ? ` ${children}` : ''}`
-    : children
+  const content = icon ? `${icon}${children ? ` ${children}` : ''}` : children
   const styles = buttonStyles(theme, variant, !disabled && (hovered || pressed))
-  const focusProps = getFocusProps({ onMouseDown })
+
   useFocusRing(focusProps.ref, focusRing && focused && !disabled, theme.ring)
 
   useImperativeHandle(ref, () => handle, [handle])

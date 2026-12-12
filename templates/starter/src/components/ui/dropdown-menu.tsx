@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { createMenuFamily } from '@/lib/ui/menu'
+import { createMenuFamily } from '@/lib/ui/overlay/menu'
 import { dropdownMenuDefaults } from '@/lib/ui/styles'
 
 const menu = createMenuFamily(

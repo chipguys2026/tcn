@@ -4,7 +4,7 @@ import { testRender } from '@opentui/react/test-utils'
 import { act, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
-import { Overlay } from '@/lib/ui/overlay'
+import { Overlay } from '@/lib/ui/overlay/overlay'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
 
 function Fixture({ mode }: { mode: 'modal' | 'popup' | 'tooltip' }) {

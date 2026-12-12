@@ -1,10 +1,11 @@
+import { useRouter } from 'tcn-router/navigation'
 import { Button } from '@/components/ui/button'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { useRouter } from '@/router/index'
 
 export default function HomePage() {
   const theme = useTheme()
-  const { navigate } = useRouter()
+  const { push } = useRouter()
   return (
     <box flexGrow={1} paddingX={3} paddingY={2} gap={1} flexDirection="column">
       <text fg={theme.foreground}>opentui-starter</text>
@@ -12,17 +13,13 @@ export default function HomePage() {
         Build terminal applications with React, OpenTUI and reusable UI
         components.
       </text>
-      <Button icon="arrowRight" autoFocus onPress={() => navigate('/gallery')}>
+      <Button icon={fa.arrow_right} autoFocus onPress={() => push('/gallery')}>
         Gallery / explore components
       </Button>
-      <Button
-        icon="settings"
-        variant="secondary"
-        onPress={() => navigate('/tweak')}
-      >
+      <Button icon={fa.gear} variant="secondary" onPress={() => push('/tweak')}>
         Tweak / design component defaults
       </Button>
-      <Button variant="secondary" onPress={() => navigate('/gallery/showcase')}>
+      <Button variant="secondary" onPress={() => push('/gallery/showcase')}>
         Showcase / components working together
       </Button>
       <text fg={theme.mutedForeground}>

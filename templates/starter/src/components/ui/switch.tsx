@@ -1,4 +1,4 @@
-import { pillCaps } from '@/lib/ui/icons'
+import { ple } from '@/lib/ui/nerd-fonts/sets/ple'
 import { Pressable } from '@/lib/ui/pressable'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { switchDefaults } from '@/lib/ui/styles'
@@ -52,13 +52,15 @@ export function Switch({
     >
       <box width={4} minWidth={4} height={1} flexDirection="row" flexShrink={0}>
         <text width={1} height={1} fg={on ? track : thumb} selectable={false}>
-          {pillCaps.left}
+          {ple.left_half_circle_thick}
         </text>
         <text width={2} height={1} fg={thumb} bg={track} selectable={false}>
-          {on ? ` ${pillCaps.left}` : `${pillCaps.right} `}
+          {on
+            ? ` ${ple.left_half_circle_thick}`
+            : `${ple.right_half_circle_thick} `}
         </text>
         <text width={1} height={1} fg={on ? thumb : track} selectable={false}>
-          {pillCaps.right}
+          {ple.right_half_circle_thick}
         </text>
       </box>
       <text

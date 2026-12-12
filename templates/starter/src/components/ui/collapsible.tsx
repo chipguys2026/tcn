@@ -1,7 +1,7 @@
 import { TextAttributes } from '@opentui/core'
 import type { PropsWithChildren } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
-import { icons } from '@/lib/ui/icons'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { Pressable } from '@/lib/ui/pressable'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { collapsibleDefaults } from '@/lib/ui/styles'
@@ -98,7 +98,7 @@ export function CollapsibleTrigger({
             'text',
           )}
         >
-          {state.open ? icons.chevronUp : icons.chevronDown}
+          {state.open ? fa.chevron_up : fa.chevron_down}
         </text>
       </Pressable>
     </box>

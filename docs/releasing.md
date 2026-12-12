@@ -1,12 +1,12 @@
 # Release process
 
-TCN is distributed as an npm-compatible `.tgz` asset on [GitHub Releases](https://github.com/chipguys2026/tcn/releases). Maintainers merge reviewed changes into `main`; CI builds, tests and publishes the versioned package. There is no npm publish step.
+TCN is distributed as two npm-compatible `.tgz` assets on [GitHub Releases](https://github.com/chipguys2026/tcn/releases). Maintainers merge reviewed changes into `main`; CI builds, tests and publishes the versioned package. There is no npm publish step.
 
 ## Prepare a release
 
 1. Update `dev` from the current `main` and prepare changes on `dev`.
 2. Change CLI or starter source and update the corresponding documentation.
-3. Increase the version in the root `package.json`.
+3. Increase the version in the root and both workspace `package.json` files together.
 4. Add a nonempty `## X.Y.Z` section to the root `CHANGELOG.md`.
 5. Run the checks below, open a PR and pass `version-check` and `ci`.
 6. Merge the PR. The main workflow publishes `vX.Y.Z` after all checks pass.
@@ -51,8 +51,8 @@ bun run version:check --base <BASE_COMMIT> --head <HEAD_COMMIT>
 | Stage | Validation |
 | --- | --- |
 | `version-check` | Committed version, changelog and branch ancestry. |
-| `build` | Frozen installs, CLI/starter checks, then one build and package. Uses Bun 1.4.4 and Node 24. |
-| `packed-app` | The exact package on Ubuntu and Windows with Node 22; generates, installs, checks and builds an app. |
+| `build` | Frozen installs, CLI/starter checks, then build both archives. Uses Bun 1.4.4 and Node 24. |
+| `packed-app` | Both exact packages on Ubuntu and Windows with Node 22; generates, installs, checks and builds an app. |
 | `ci` | Requires every preceding stage to succeed. |
 | `release` | Publishes the tested artifact on main pushes or manual dispatch in this repository. |
 
@@ -63,10 +63,11 @@ The release job receives `contents: write`; other jobs use read-only repository 
 `bun run pack:release` writes these assets to `artifacts/release/`:
 
 - `tcn-X.Y.Z.tgz`: CLI executable, bundled registry/template, schema, documentation and license notices.
-- `SHA256SUMS`: package checksum.
+- `tcn-router-X.Y.Z.tgz`: router runtime, compiler, development and production tooling.
+- `SHA256SUMS`: both package checksums.
 - `release.json`: version, source commit and artifact metadata.
 
-CI uploads the package once and downloads that artifact for testing and publishing. The publisher verifies the source commit and assets before making a draft public. Consumers install the release tarball using npm, Bun or pnpm.
+CI uploads both packages together and downloads that artifact for testing and publishing. The publisher verifies the source commit and assets before making a draft public. Consumers install the release tarball using npm, Bun or pnpm.
 
 ## Retry a failed workflow
 

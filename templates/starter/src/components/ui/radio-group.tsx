@@ -1,7 +1,8 @@
 import type { PropsWithChildren } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
+import { RovingGroup, useRovingItem } from '@/lib/ui/focus/roving-group'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { Pressable } from '@/lib/ui/pressable'
-import { RovingGroup, useRovingItem } from '@/lib/ui/roving-group'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { useControllable } from '@/lib/ui/use-controllable'
 
@@ -68,6 +69,6 @@ export function RadioGroupItem({
       label={label}
       disabled={inactive}
       onPress={() => group.select(value)}
-    >{`${group.value === value ? '\uf192' : '\uf10c'} ${label}`}</Pressable>
+    >{`${group.value === value ? fa.circle_dot : fa.circle_o} ${label}`}</Pressable>
   )
 }

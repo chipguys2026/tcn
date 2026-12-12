@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { useControllable } from '@/lib/ui/use-controllable'
 import {
   Command,
@@ -45,7 +46,7 @@ export function Combobox({
         label={placeholder}
         disabled={disabled}
         focusRing={focusRing}
-      >{`${options.find((option) => option.value === selected)?.label ?? placeholder} \uf0d7`}</PopoverTrigger>
+      >{`${options.find((option) => option.value === selected)?.label ?? placeholder} ${fa.caret_down}`}</PopoverTrigger>
       <PopoverContent width={width} height={15}>
         <Command defaultValue={selected}>
           <CommandInput placeholder={searchPlaceholder} focusRing={focusRing} />

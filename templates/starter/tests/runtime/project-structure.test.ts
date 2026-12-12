@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test'
 import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { dirname, resolve, sep } from 'node:path'
-import { demos } from '@/components/shared/component-demos/catalog'
-import { routeManifest } from '@/router/routes.generated'
+import { demos } from '@/components/demo-catalog'
+import { routeManifest } from '../../.tcn-router/routes.generated'
 
 const project = resolve(import.meta.dir, '../..')
 async function files(directory: string): Promise<string[]> {
@@ -48,8 +48,7 @@ test('shared source stays independent of features and routes', async () => {
     const source = await readFile(file, 'utf8')
     expect(source).not.toMatch(/from\s+['"][^'"]*features\//)
     expect(source).not.toMatch(/from\s+['"]@\/app\//)
-    if (!file.includes(`${sep}shared${sep}`))
-      expect(source).not.toMatch(/from\s+['"]node:fs/)
+    expect(source).not.toMatch(/from\s+['"]node:fs/)
   }
   for (const file of await files(resolve(project, 'src/features'))) {
     const source = await readFile(file, 'utf8')

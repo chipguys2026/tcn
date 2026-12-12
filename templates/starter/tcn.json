@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "root": "src",
+  "alias": "@",
+  "theme": {
+    "preset": "b27GcrRo"
+  }
+}

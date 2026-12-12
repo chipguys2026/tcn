@@ -7,7 +7,7 @@ import {
   useRef,
 } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
-import { Overlay, type PopupSizing, type Side } from '@/lib/ui/overlay'
+import { Overlay, type PopupSizing, type Side } from '@/lib/ui/overlay/overlay'
 import { Pressable, type PressableHandle } from '@/lib/ui/pressable'
 import { useComponentStyles, useStyleReview } from '@/lib/ui/style-review'
 import { tooltipDefaults } from '@/lib/ui/styles'

@@ -3,13 +3,13 @@ import { expect, test } from 'bun:test'
 import { type BoxRenderable, type InputRenderable, RGBA } from '@opentui/core'
 import { testRender } from '@opentui/react/test-utils'
 import { act, createRef, type ReactNode, useState } from 'react'
+import { createNavigationStore, RouterView } from 'tcn-router'
 import { Button } from '@/components/ui/button'
 import { Input, type InputHandle } from '@/components/ui/input'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
 import { type ThemeName, themes } from '@/lib/ui/styles'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
-import { createNavigationStore } from '@/router/navigation-store'
-import { RouterView } from '@/router/router-view'
+import { routeManifest } from '../../.tcn-router/routes.generated'
 
 async function render(children: ReactNode, theme: ThemeName = 'dark') {
   const setup = await testRender(
@@ -354,11 +354,14 @@ test.each([
   [60, 18],
 ])('input gallery accepts and submits text at %sx%s', async (width, height) => {
   const store = createNavigationStore('/gallery/input')
-  const setup = await testRender(<RouterView store={store} />, {
-    width,
-    height,
-    kittyKeyboard: true,
-  })
+  const setup = await testRender(
+    <RouterView manifest={routeManifest} store={store} />,
+    {
+      width,
+      height,
+      kittyKeyboard: true,
+    },
+  )
   try {
     await setup.renderOnce()
     expect(setup.captureCharFrame()).toContain('Input gallery')

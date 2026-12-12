@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — 2026-12-12
+
+- Make ScrollArea fill available space by default and support OpenTUI sizing constraints.
+- Replace legacy icon strings with typed Nerd Fonts glyphs. See the [migration guide](docs/migration.md#icon-props).
+
+- Split TCN into a unified CLI and an independent Bun/OpenTUI router with typed routes.
+- Support embedded source roots, bundled agent skills and offline shadcn presets (default `b27GcrRo`).
+- Simplify starter components, shared controls and project tooling; distribute both packages as release archives.
+
 ## 0.3.0 — 2026-12-10
 
 - Allow `CommandItem` to compose with `CommandShortcut` for right-aligned hints and use `textValue` for custom searchable labels.

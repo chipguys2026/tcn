@@ -2,8 +2,9 @@ import type { ScrollBoxRenderable } from '@opentui/core'
 import { useRenderer } from '@opentui/react'
 import { stringWidth } from 'bun'
 import { type PropsWithChildren, useEffect, useMemo, useState } from 'react'
+import { useFocusRing } from '@/lib/ui/focus/focus-ring'
 import { useFocusable } from '@/lib/ui/focus/use-focusable'
-import { useFocusRing } from '@/lib/ui/focus-ring'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { PartBox, PartText } from '@/lib/ui/parts'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { codeBlockDefaults as d } from '@/lib/ui/styles'
@@ -97,7 +98,7 @@ export function CodeBlockCopyButton({
   return (
     <Button
       variant="ghost"
-      icon={copied ? 'check' : undefined}
+      icon={copied ? fa.check : undefined}
       styleSource="code-block"
       stylePart="CodeBlockCopyButton"
       focusRing={focusRing}

@@ -1,6 +1,6 @@
+import type { RouteErrorProps } from 'tcn-router'
 import { Button } from '@/components/ui/button'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import type { RouteErrorProps } from '@/router'
 
 export default function RouteError({ error, reset }: RouteErrorProps) {
   const theme = useTheme()

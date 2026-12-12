@@ -21,12 +21,14 @@ my-app/
 │   └── schema.json
 ├── docs/
 ├── design/                   # Optional Tweak proposals and ignored drafts
-├── scripts/                  # Development, route generation and build
+├── .tcn-router/              # Generated and ignored
+├── .agents/skills/tcn/       # Optional project skill
 ├── tests/                    # Components, routing, runtime, styling and Tweak
 └── src/
-    ├── main.tsx              # Renderer startup and shutdown
     ├── app/
     │   ├── layout.tsx
+    │   ├── loading.tsx
+    │   ├── not-found.tsx
     │   ├── error.tsx
     │   ├── page.tsx
     │   ├── gallery/
@@ -46,19 +48,14 @@ my-app/
     │       └── stores/       # Editing state and persistence session
     ├── components/
     │   ├── ui/               # Source-owned reusable controls
-    │   └── shared/
-    │       ├── error-boundary.tsx
-    │       └── component-demos/
-    │           ├── catalog.tsx
-    │           └── examples/ # Shared by Gallery and Tweak
-    ├── lib/ui/
-    │   ├── styles.ts         # Shared palettes and component defaults
-    │   ├── focus/
-    │   ├── theme/
-    │   ├── nerd-fonts/       # Generated glyph sets
-    │   └── …
-    └── router/
-        ├── routes.generated.ts
+    │   ├── error-boundary.tsx
+    │   └── demo-*.tsx        # Shared by Gallery and Tweak
+    └── lib/ui/
+        ├── styles.ts         # Shared component defaults
+        ├── focus/
+        ├── overlay/
+        ├── theme/colors.ts   # Light and dark sRGB tokens
+        ├── nerd-fonts/       # Generated glyph sets
         └── …
 ```
 
@@ -78,6 +75,7 @@ src/
 │   ├── components/
 │   │   ├── user-table.tsx
 │   │   └── user-editor.tsx
+│   ├── lib/
 │   ├── hooks/
 │   ├── schemas/
 │   ├── stores/
@@ -97,7 +95,7 @@ src/
 | `app/` | Route screens, navigation composition, layouts and fallbacks. |
 | `features/<name>/` | A coherent user capability and its business-specific code. |
 | `components/ui/` | Reusable TCN controls and composition parts. |
-| `components/shared/` | Application components shared across screens/features. |
+| `components/` | Application components shared across screens/features. |
 | `api/` | Shared transport setup; feature-specific requests stay in the feature. |
 | `hooks/` | Reusable React logic, such as subscriptions and interaction state. |
 | `schemas/` | Runtime validation of external data, configuration or files. |
@@ -106,7 +104,7 @@ src/
 | `utils/` | Pure transformations without I/O or external mutable state. |
 | `lib/` | Integrations and supporting systems, such as terminal clipboard or UI foundations. |
 
-Each of `api`, `hooks`, `schemas`, `stores`, `types` and `utils` may exist globally or in a feature. Choose by ownership. A user-specific formatter stays in users even if several user screens call it. Avoid duplicating responsibilities between `api/client.ts` and `lib/http.ts`.
+Each of `components`, `lib`, `api`, `hooks`, `schemas`, `stores`, `types` and `utils` may exist globally or in a feature. Choose by ownership. A user-specific formatter stays in users even if several user screens call it. Avoid duplicating responsibilities between `api/client.ts` and `lib/http.ts`.
 
 Validate API responses, imported JSON and persisted settings at their data boundaries. Keep the schemas and inferred types with the code that owns that data.
 
@@ -120,8 +118,8 @@ See [feature development](features.md) for a worked example and [architecture](a
 
 ## Styles, generated files and cleanup
 
-Keep shared palettes/defaults in `src/lib/ui/styles.ts` and use documented props for instance-specific appearance. Theme/focus systems stay in their existing modules. See [styling](styling.md).
+Keep shared palettes in `src/lib/ui/theme/colors.ts` and defaults in `src/lib/ui/styles.ts` and use documented props for instance-specific appearance. Theme/focus systems stay in their existing modules. See [styling](styling.md).
 
-Commit source, tests, docs, `bun.lock`, the route manifest and TCN metadata. Do not hand-edit generated routes or glyph sets. Dependencies, build output, coverage and local Tweak drafts are ignored; an explicit design export can be committed for review.
+Commit source, tests, docs, `bun.lock` and TCN metadata. Do not hand-edit generated routes or glyph sets. Dependencies, build output, coverage and local Tweak drafts are ignored; an explicit design export can be committed for review.
 
 See [removing starter examples](cleanup.md) before preparing your product application.

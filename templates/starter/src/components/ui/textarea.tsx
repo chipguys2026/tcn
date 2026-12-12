@@ -1,9 +1,7 @@
 // biome-ignore-all lint/a11y/noStaticElementInteractions: Native TUI surface delegates padding clicks and wheel input to its editor.
 import {
-  type BoxRenderable,
   type KeyEvent,
   MouseEvent,
-  type PasteEvent,
   type TextareaRenderable,
 } from '@opentui/core'
 import {
@@ -15,12 +13,12 @@ import {
   useRef,
   useState,
 } from 'react'
-import { EditorGroupContext } from '@/lib/ui/editor-group'
+import { EditorGroupContext, useEditorSurface } from '@/lib/ui/editor-group'
+import { createFocusRing } from '@/lib/ui/focus/focus-ring'
 import {
   type FocusableHandle,
   useFocusable,
 } from '@/lib/ui/focus/use-focusable'
-import { createFocusRing, useFocusRing } from '@/lib/ui/focus-ring'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { textareaDefaults } from '@/lib/ui/styles'
 import { useTheme } from '@/lib/ui/theme/use-theme'
@@ -147,19 +145,14 @@ export function Textarea({
       key.stopPropagation()
     }
   }
-  function paste(event: PasteEvent) {
-    if (disabled || readOnly) {
-      event.preventDefault()
-      event.stopPropagation()
-    }
-  }
-  const surface = useRef<BoxRenderable>(null)
-  const showRing = invalid || (focusRing && group?.focusRing !== false)
-  useFocusRing(
-    group?.surface ?? surface,
-    showRing && focus.focused && !disabled,
-    invalid ? theme.destructive : theme.ring,
-  )
+  const { surface, onPaste } = useEditorSurface({
+    group,
+    focused: focus.focused,
+    disabled,
+    invalid,
+    focusRing,
+    readOnly,
+  })
   const surfaceStyle = textPadding(
     componentStyle(
       'Textarea',
@@ -256,7 +249,7 @@ export function Textarea({
           cursorColor={theme.foreground}
           onContentChange={contentChanged}
           onKeyDown={keyDown}
-          onPaste={paste}
+          onPaste={onPaste}
           {...editorStyle.style}
         />
       </box>

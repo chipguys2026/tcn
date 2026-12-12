@@ -235,6 +235,7 @@ function payload(version = '1.0.1') {
       tag: `v${version}`,
       file: `tcn-${version}.tgz`,
       sha256: sha256(bytes),
+      router: { file: `tcn-router-${version}.tgz`, sha256: sha256(bytes) },
       commit: context.sha,
       registryRevision: 'registry-hash',
       components: 51,
@@ -243,9 +244,12 @@ function payload(version = '1.0.1') {
     info,
     assets: [
       { name: info.file, bytes },
+      { name: info.router.file, bytes },
       {
         name: 'SHA256SUMS',
-        bytes: Buffer.from(`${info.sha256}  ${info.file}\n`),
+        bytes: Buffer.from(
+          `${info.sha256}  ${info.file}\n${info.router.sha256}  ${info.router.file}\n`,
+        ),
       },
       { name: 'release.json', bytes: Buffer.from(JSON.stringify(info)) },
     ],
@@ -316,7 +320,7 @@ test('publisher creates an exact-commit tag, uploads all assets and only then pu
     (await publishRelease(api, context, p.info, p.assets, 'notes')).published,
   ).toBe(true)
   expect(api.tag?.object.sha).toBe(context.sha)
-  expect(api.uploads).toHaveLength(3)
+  expect(api.uploads).toHaveLength(4)
   expect(api.calls.at(-1)).toMatchObject({
     method: 'PATCH',
     body: { draft: false, make_latest: 'legacy' },
@@ -416,6 +420,7 @@ test('checksum mismatch prevents all release writes', async () => {
     p = payload()
   await write(root, 'release.json', JSON.stringify(p.info))
   await write(root, 'SHA256SUMS', `${p.info.sha256}  ${p.info.file}\n`)
+  await write(root, p.info.router.file, 'package payload')
   await write(root, p.info.file, 'tampered')
   await expect(readArtifact(root)).rejects.toThrow('checksum mismatch')
 })

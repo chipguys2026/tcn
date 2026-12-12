@@ -67,12 +67,12 @@ import { Button } from '@/components/ui/button'
 
 Your application owns these files. See the [component reference](docs/ui/README.md) for usage, props and keyboard behavior.
 
-The starter also includes the complete Nerd Fonts 3.5.1 catalog. Open **Nerd Fonts** in Gallery to search by name or codepoint, filter sets and copy usage examples. Existing aliases like `save` work alongside typed glyphs from individual sets. See [icons](docs/icons.md) for imports and installing sets in other applications.
+The starter also includes the complete Nerd Fonts 3.5.1 catalog. Open **Nerd Fonts** in Gallery to search by name or codepoint, filter sets and copy usage examples. Pass typed glyphs such as `fa.save` directly to icon props. See [icons](docs/icons.md) for imports and installing sets in other applications.
 
 ## Customize the application
 
 - Change light/dark theme selection in `src/app/layout.tsx`.
-- Edit semantic colors in the `themes` section of `src/lib/ui/styles.ts`.
+- Edit semantic colors in `src/lib/ui/theme/colors.ts`.
 - Adjust shared component defaults in `src/lib/ui/styles.ts`.
 - Use Tweak to preview a design and export a proposal, then apply the chosen values to source.
 
@@ -85,7 +85,7 @@ Keep Gallery and Tweak while developing your application, or follow [removing st
 ```sh
 bun run check
 bun run build
-bun run start:prod
+bun run start
 ```
 
 `check` runs TypeScript, lint and tests. `build` writes `dist/main.js`. The built application requires Bun and its installed runtime dependencies; when moving it to another machine, include `package.json` and `bun.lock`, install dependencies there and run the bundle.
@@ -102,9 +102,11 @@ For all available commands and test guidance, see [development](docs/development
 | [Contributor conventions](AGENTS.md) | Commands, coding conventions, working rules and boundaries. |
 | [Routing](docs/routing.md) | Pages, layouts, navigation and error handling. |
 | [Components](docs/ui/README.md) | Examples, props and interaction reference. |
-| [Icons](docs/icons.md) | Built-in aliases, complete Nerd Fonts sets and the icon browser. |
+| [Icons](docs/icons.md) | Typed glyphs, complete Nerd Fonts sets and the icon browser. |
 | [Styling](docs/styling.md) | Themes, supported props and source defaults. |
 | [Interaction](docs/interaction.md) | Keyboard, focus and overlay conventions. |
+| [State management](docs/state-management.md) | Local, scoped and shared state. |
+| [Testing](docs/testing.md) | Verify input, navigation and builds. |
 | [Popup sizing](docs/popup-sizing.md) | Content sizing, bounds and overflow. |
 | [Tweak](docs/tweak.md) | Design previews, local drafts and exports. |
 | [TCN source management](docs/tcn.md) | Updating and removing copied source. |

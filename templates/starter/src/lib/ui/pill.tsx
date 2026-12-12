@@ -1,4 +1,4 @@
-import { pillCaps } from './icons'
+import { ple } from '@/lib/ui/nerd-fonts/sets/ple'
 
 /** A single-row surface; cap backgrounds stay transparent to reveal the parent. */
 export function Pill({
@@ -52,7 +52,7 @@ export function Pill({
           fg={background ?? '#00000000'}
           selectable={false}
         >
-          {background ? pillCaps.left : ' '}
+          {background ? ple.left_half_circle_thick : ' '}
         </text>
       )}
       <box
@@ -81,7 +81,7 @@ export function Pill({
           fg={background ?? '#00000000'}
           selectable={false}
         >
-          {background ? pillCaps.right : ' '}
+          {background ? ple.right_half_circle_thick : ' '}
         </text>
       )}
     </box>

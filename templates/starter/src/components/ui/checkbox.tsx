@@ -6,16 +6,13 @@ import {
   useRef,
   useState,
 } from 'react'
-import {
-  type FocusableHandle,
-  useFocusable,
-} from '@/lib/ui/focus/use-focusable'
-import { useFocusRing } from '@/lib/ui/focus-ring'
-import { icons } from '@/lib/ui/icons'
+import { useFocusRing } from '@/lib/ui/focus/focus-ring'
+import type { FocusableHandle } from '@/lib/ui/focus/use-focusable'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { checkboxDefaults } from '@/lib/ui/styles'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { usePress } from '@/lib/ui/use-press'
+import { usePressable } from '@/lib/ui/use-press'
 
 export type CheckedState = boolean | 'indeterminate'
 export type CheckboxHandle = FocusableHandle
@@ -58,8 +55,18 @@ export function Checkbox({
   useLayoutEffect(() => {
     current.current = state
   }, [state])
-  const { hovered, pressed, cancelPress, handlers } = usePress<BoxRenderable>({
+  const {
+    hovered,
+    pressed,
+    focused,
+    handle,
+    props: focusProps,
+    events: pressProps,
+  } = usePressable({
+    id,
+    autoFocus,
     disabled,
+    label: label ?? children ?? 'Checkbox',
     activationKeys,
     onPress: () => {
       const next = current.current === 'indeterminate' || !current.current
@@ -70,22 +77,19 @@ export function Checkbox({
       onCheckedChange?.(next)
     },
   })
-  const { onMouseDown, ...pressProps } = handlers
-  const { focused, handle, getFocusProps } = useFocusable<BoxRenderable>({
-    id,
-    label: label ?? children ?? 'Checkbox',
-    disabled,
-    autoFocus,
-    onBlur: cancelPress,
-  })
   useImperativeHandle(ref, () => handle, [handle])
-  const focusProps = getFocusProps({ onMouseDown })
+
   const indicatorRef = useRef<BoxRenderable>(null)
   useFocusRing(indicatorRef, focusRing && focused && !disabled, theme.ring)
   const selected = state !== false
   const active = !disabled && (hovered || pressed)
+  const backgroundColor = selected
+    ? theme.primary
+    : active
+      ? theme.accent
+      : theme.muted
   const indicator =
-    state === 'indeterminate' ? icons.minus : state ? icons.check : ' '
+    state === 'indeterminate' ? fa.minus : state ? fa.check : ' '
 
   return (
     <box
@@ -111,19 +115,13 @@ export function Checkbox({
         justifyContent="center"
         flexDirection="row"
         alignItems="center"
-        backgroundColor={
-          selected ? theme.primary : active ? theme.accent : theme.muted
-        }
+        backgroundColor={backgroundColor}
         {...componentStyle(
           'Checkbox.box2',
           {
             width: 3,
             height: 1,
-            backgroundColor: selected
-              ? theme.primary
-              : active
-                ? theme.accent
-                : theme.muted,
+            backgroundColor,
           },
           'box',
         )}

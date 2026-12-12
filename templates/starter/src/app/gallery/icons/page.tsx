@@ -1,5 +1,6 @@
 import { useRenderer } from '@opentui/react'
 import { useMemo, useState } from 'react'
+import { useRouter } from 'tcn-router/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -20,12 +21,11 @@ import {
   nerdFontsVersion,
 } from '@/lib/ui/nerd-fonts/index'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { useRouter } from '@/router/index'
 
 export default function IconsPage() {
   const theme = useTheme()
   const renderer = useRenderer()
-  const { navigate } = useRouter()
+  const { push } = useRouter()
   const [query, setQuery] = useState('')
   const [set, setSet] = useState<IconSetName | 'all'>('all')
   const [page, setPage] = useState(0)
@@ -68,11 +68,11 @@ export default function IconsPage() {
         <Button
           id="icons-back"
           variant="secondary"
-          onPress={() => navigate('/gallery')}
+          onPress={() => push('/gallery')}
         >
           Components
         </Button>
-        <Button variant="ghost" onPress={() => navigate('/')}>
+        <Button variant="ghost" onPress={() => push('/')}>
           Home
         </Button>
       </box>

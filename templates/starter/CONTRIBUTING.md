@@ -7,7 +7,7 @@ Run commands from the application root. These guidelines apply when changing loc
 1. Install dependencies with `bun install`.
 2. Describe the expected behavior before extending a component's API.
 3. Implement screens directly in `src/app/**/page.tsx`, business components/logic in `src/features`, and reusable controls in `src/components/ui`.
-4. For reusable UI changes, update a shared example in `src/components/shared/component-demos`. Tweak must preview the real component, not a second implementation.
+4. For reusable UI changes, update a shared example in `src/components/demo-*.tsx`. Tweak must preview the real component, not a second implementation.
 5. Update the relevant `docs/ui/<component>.md` and any affected architecture or interaction documentation.
 6. Run `bun run format`, `bun run check` and `bun run build`.
 
@@ -23,7 +23,7 @@ Route pages use default exports. Use Conventional Commits such as `feat(users): 
 - Do not add a component-specific focus manager. Reuse the focus, activation and overlay primitives.
 - Preserve controlled/uncontrolled semantics and meaningful disabled/read-only behavior.
 - Keep visual defaults in source. Draft/export JSON is a design proposal, not runtime configuration.
-- Never edit `src/router/routes.generated.ts` by hand; run `bun run routes:generate`.
+- Never edit `.tcn-router/routes.generated.ts` by hand; run `bun run routes:generate`.
 
 ## Changes to appearance
 

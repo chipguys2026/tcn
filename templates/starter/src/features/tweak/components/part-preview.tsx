@@ -1,8 +1,8 @@
-import type { DemoProps } from '@/components/shared/component-demos/catalog'
-import { styleDemos } from '@/components/shared/component-demos/catalog'
-import { DialogDemo } from '@/components/shared/component-demos/examples/dialog'
-import { CollapsibleDemo } from '@/components/shared/component-demos/examples/disclosures'
-import { ToastDemo } from '@/components/shared/component-demos/examples/navigation-feedback'
+import type { DemoProps } from '@/components/demo-catalog'
+import { styleDemos } from '@/components/demo-catalog'
+import { DialogDemo } from '@/components/demo-dialog'
+import { CollapsibleDemo } from '@/components/demo-disclosures'
+import { ToastDemo } from '@/components/demo-navigation-feedback'
 import {
   AlertDialog,
   AlertDialogAction,

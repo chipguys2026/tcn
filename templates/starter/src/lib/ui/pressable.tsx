@@ -2,11 +2,11 @@
 // biome-ignore-all lint/a11y/useKeyWithMouseEvents: Native focus events are subscribed by useFocusable rather than DOM onFocus props.
 import type { BoxRenderable, KeyEvent, MouseEvent } from '@opentui/core'
 import { type PropsWithChildren, type Ref, useImperativeHandle } from 'react'
-import { type FocusableHandle, useFocusable } from './focus/use-focusable'
-import { useFocusRing } from './focus-ring'
+import { useFocusRing } from './focus/focus-ring'
+import type { FocusableHandle } from './focus/use-focusable'
 import { useComponentStyles } from './style-review'
 import { useTheme } from './theme/use-theme'
-import { usePress } from './use-press'
+import { usePressable } from './use-press'
 
 export type PressableHandle = FocusableHandle & {
   getNode: () => BoxRenderable | null
@@ -60,21 +60,24 @@ export function Pressable({
 }: PressableProps) {
   const componentStyle = useComponentStyles(styleSource)
   const theme = useTheme()
-  const press = usePress<BoxRenderable>({ disabled, onPress })
-  const focus = useFocusable<BoxRenderable>({
+  const focus = usePressable({
     id,
     label,
     disabled,
     autoFocus,
     tabStop,
     onFocus,
-    onBlur: () => {
-      press.cancelPress()
-      onBlur?.()
-    },
+    onBlur,
+    onPress,
   })
-  const { onMouseDown, ...events } = press.handlers
-  const props = focus.getFocusProps({ onMouseDown })
+  const { events, props } = focus
+  const backgroundColor = !highlight
+    ? undefined
+    : selected
+      ? theme.primary
+      : focus.hovered || focus.pressed || focus.focused
+        ? theme.accent
+        : undefined
   useFocusRing(props.ref, focusRing && focus.focused && !disabled, theme.ring)
   useImperativeHandle(
     ref,
@@ -106,15 +109,7 @@ export function Pressable({
       gap={gap}
       overflow="visible"
       opacity={disabled ? 0.45 : 1}
-      backgroundColor={
-        !highlight
-          ? undefined
-          : selected
-            ? theme.primary
-            : press.hovered || press.pressed || focus.focused
-              ? theme.accent
-              : undefined
-      }
+      backgroundColor={backgroundColor}
       zIndex={focus.focused ? 10 : 0}
       onKeyDown={(key) => {
         onKeyDown?.(key)
@@ -134,13 +129,7 @@ export function Pressable({
         paddingX,
         paddingY,
         gap,
-        backgroundColor: !highlight
-          ? undefined
-          : selected
-            ? theme.primary
-            : press.hovered || press.pressed || focus.focused
-              ? theme.accent
-              : undefined,
+        backgroundColor,
       })}
     >
       {typeof children === 'string' || children === undefined ? (

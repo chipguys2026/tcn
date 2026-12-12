@@ -1,4 +1,5 @@
 // biome-ignore-all lint/correctness/noComponentHookFactories: Fixtures are declared once per test, outside render.
+
 import { expect, test } from 'bun:test'
 import {
   type BoxRenderable,
@@ -37,7 +38,7 @@ import {
   useToast,
 } from '@/components/ui/toast'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
-import { icons } from '@/lib/ui/icons'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
 
 function all(node: Renderable): Renderable[] {
@@ -451,9 +452,9 @@ for (const theme of ['light', 'dark'] as const) {
           description = texts.find(
             (node) => node.plainText === 'Changes are ready for review.',
           ),
-          icon = texts.find((node) => node.plainText === icons.info),
+          icon = texts.find((node) => node.plainText === fa.circle_info),
           action = texts.find((node) => node.plainText === 'Undo'),
-          close = texts.find((node) => node.plainText === icons.close)
+          close = texts.find((node) => node.plainText === fa.xmark)
         if (!title || !description || !icon || !action || !close)
           throw new Error('Missing toast parts')
         expect(icon.screenY).toBe(title.screenY)
@@ -511,7 +512,7 @@ test('newest toast stays nearest the bottom edge without changing queue API orde
     )
     const older = texts.find((node) => node.plainText === 'Older'),
       newest = texts.find((node) => node.plainText === 'Newest'),
-      error = texts.find((node) => node.plainText === icons.error)
+      error = texts.find((node) => node.plainText === fa.times_circle)
     if (!older || !newest || !error)
       throw new Error('Missing stacked toast parts')
     expect(newest.screenY).toBeGreaterThan(older.screenY)

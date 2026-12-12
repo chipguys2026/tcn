@@ -7,6 +7,7 @@ Build scrollable navigation with collapsible sections and a main content region.
 ## Usage
 
 ```tsx
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import {
   SidebarProvider,
   Sidebar,
@@ -33,7 +34,7 @@ import {
         <SidebarGroupLabel>Workspace</SidebarGroupLabel>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton icon="folder" isActive onPress={openProjects}>
+            <SidebarMenuButton icon={fa.folder} isActive onPress={openProjects}>
               Projects
             </SidebarMenuButton>
           </SidebarMenuItem>

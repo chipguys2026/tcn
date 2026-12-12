@@ -247,7 +247,7 @@ export function useComponentStyles(source: string) {
     theme = useTheme(),
     instance = useId()
   const observed = useRef<PartObservation[]>([]),
-    touched = useRef(new Map<string, Set<ReviewField>>())
+    touched = useRef<Map<string, Set<ReviewField>> | null>(null)
   observed.current = []
   const observe = context?.observe,
     forget = context?.forget
@@ -278,13 +278,16 @@ export function useComponentStyles(source: string) {
         : [...layoutFields, ...colors]
     if (context) observed.current.push({ part, kind, defaults, fields })
     const overrides = resolvePartStyle(shared, part, context?.profile)
-    const effectiveDefaults = defaultsFor(
-      { ...props, ...overrides },
-      kind,
-      theme.foreground,
-    )
-    let keys = touched.current.get(part)
+    // Unedited parts still report observations, but need no second style pass.
+    // A previously edited part must reset native props after its override is removed.
+    let keys = touched.current?.get(part)
+    const edited = Object.keys(overrides).length > 0
+    if (!edited && !keys) return {}
+    const effectiveDefaults = edited
+      ? defaultsFor({ ...props, ...overrides }, kind, theme.foreground)
+      : defaults
     if (!keys) {
+      touched.current ??= new Map()
       keys = new Set()
       touched.current.set(part, keys)
     }

@@ -1,8 +1,8 @@
 // biome-ignore-all lint/a11y/noStaticElementInteractions: Native slider tracks support pointer placement and dragging.
 import type { BoxRenderable, KeyEvent, MouseEvent } from '@opentui/core'
 import { useRef } from 'react'
+import { useFocusRing } from '@/lib/ui/focus/focus-ring'
 import { useFocusable } from '@/lib/ui/focus/use-focusable'
-import { useFocusRing } from '@/lib/ui/focus-ring'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { sliderDefaults } from '@/lib/ui/styles'
 import { useTheme } from '@/lib/ui/theme/use-theme'

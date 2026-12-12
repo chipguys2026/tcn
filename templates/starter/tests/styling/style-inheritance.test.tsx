@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { InputRenderable, type Renderable } from '@opentui/core'
 import { testRender } from '@opentui/react/test-utils'
 import { act, useState } from 'react'
+import { createNavigationStore, RouteContext } from 'tcn-router'
 import RootLayout from '@/app/layout'
 import { TweakPage } from '@/app/tweak/page'
 import { Combobox } from '@/components/ui/combobox'
@@ -28,8 +29,6 @@ import {
   sharedStyleTarget,
 } from '@/lib/ui/style-review'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
-import { RouteContext } from '@/router/context'
-import { createNavigationStore } from '@/router/navigation-store'
 
 test('shared fields cascade and a local override only masks its own fields', () => {
   const profiles = {

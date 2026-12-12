@@ -8,10 +8,10 @@ Use buttons, forms, dialogs, menus, tables, charts and conversation layouts with
 
 You need **Node.js 22 or newer** for the CLI and **Bun 1.3.14 or newer** to install dependencies and run your application. Configure your terminal with a Nerd Font for icons.
 
-Install TCN from the [v0.2.0 GitHub Release](https://github.com/chipguys2026/tcn/releases/tag/v0.2.0):
+Install TCN from the [v0.4.0 GitHub Release](https://github.com/chipguys2026/tcn/releases/tag/v0.4.0):
 
 ```sh
-npm install -g https://github.com/chipguys2026/tcn/releases/download/v0.2.0/tcn-0.2.0.tgz
+npm install -g https://github.com/chipguys2026/tcn/releases/download/v0.4.0/tcn-0.4.0.tgz
 tcn init my-app
 cd my-app
 bun run dev
@@ -20,6 +20,12 @@ bun run dev
 The application opens at Home. Choose **Gallery** to explore the components or **Showcase** to see them used together. Use Tab and Shift+Tab to move focus, Enter or Space to activate buttons, and Ctrl+C to exit.
 
 TCN is distributed through GitHub Releases. Use the release URL above; `npx tcn@latest` resolves to a different npm package. See [installation](docs/installation.md) for Bun/pnpm alternatives and troubleshooting.
+
+## Embed or use components alone
+
+In an existing project, run `tcn init --root src/tui --alias @tui` and `bun run dev:tui`. Use plain `tcn init` in a host for UI-only setup, then `tcn add button`. The `tcn` CLI manages source and runs project-local `tcn-router` tooling. Both are distributed as independent archives. See [CLI commands](docs/cli.md) and [configuration](docs/configuration.md).
+
+The default shadcn preset is `b27GcrRo`. Use `tcn theme apply --preset <code>` to change colors offline. `tcn init --no-skills` skips the project skill.
 
 ## Build your first screen
 
@@ -62,14 +68,14 @@ To use TCN in an existing React/OpenTUI application, run `tcn init` in that proj
 
 ## Use more icons
 
-TCN 0.2.0 adds the complete Nerd Fonts catalog as optional source sets:
+TCN 0.4.0 adds the complete Nerd Fonts catalog as optional source sets:
 
 ```sh
 tcn list --icons
 tcn add icons/fa
 ```
 
-Use typed glyphs such as `fa.address_book` in component icon props. Existing aliases such as `save` remain available. New starters include a browser at `/gallery/icons`. See the [icon guide](https://github.com/chipguys2026/tcn/blob/main/templates/starter/docs/icons.md) for set imports, search and clipboard actions.
+Use typed glyphs such as `fa.address_book` in component icon props. Use `icon={fa.save}` instead of `icon="save"`. New starters include a browser at `/gallery/icons`. See the [icon guide](https://github.com/chipguys2026/tcn/blob/main/templates/starter/docs/icons.md) for set imports, search and clipboard actions.
 
 ## Customize and update
 

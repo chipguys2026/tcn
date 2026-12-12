@@ -16,8 +16,8 @@ import {
   useState,
 } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
-import type { FloatingRootProps } from '@/lib/ui/floating'
 import { revealFocusedNode } from '@/lib/ui/focus/focus-scope'
+import type { FloatingRootProps } from '@/lib/ui/overlay/floating'
 import { PartText } from '@/lib/ui/parts'
 import { Pressable, type PressableHandle } from '@/lib/ui/pressable'
 import { useComponentStyles } from '@/lib/ui/style-review'

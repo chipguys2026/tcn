@@ -2,14 +2,26 @@
   "vcs": {
     "enabled": false
   },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              "bun:*",
+              ":NODE:",
+              [":PACKAGE:", "!@/**"],
+              "@/**",
+              ":PATH:"
+            ]
+          }
+        }
+      }
+    }
+  },
   "files": {
-    "includes": [
-      "src/**",
-      "tests/**",
-      "scripts/**",
-      "*.json",
-      "!src/router/routes.generated.ts"
-    ]
+    "includes": ["src/**", "tests/**", "*.json"]
   },
   "formatter": {
     "indentStyle": "space",

@@ -1,9 +1,9 @@
 import { useState } from 'react'
+import { useRouter } from 'tcn-router/navigation'
 import { Button } from '@/components/ui/button'
 import { Checkbox, type CheckedState } from '@/components/ui/checkbox'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { useRouter } from '@/router/index'
 
 const permissions = ['Read', 'Write', 'Execute'] as const
 

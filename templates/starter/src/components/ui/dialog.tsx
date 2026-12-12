@@ -1,4 +1,4 @@
-import { createFloatingFamily } from '@/lib/ui/floating'
+import { createFloatingFamily } from '@/lib/ui/overlay/floating'
 import { dialogDefaults } from '@/lib/ui/styles'
 
 const family = createFloatingFamily('Dialog', {
@@ -15,4 +15,4 @@ export {
   FloatingFooter as DialogFooter,
   FloatingHeader as DialogHeader,
   FloatingTitle as DialogTitle,
-} from '@/lib/ui/floating'
+} from '@/lib/ui/overlay/floating'

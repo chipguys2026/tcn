@@ -1,0 +1,26 @@
+{
+  "name": "tcn",
+  "version": "0.4.0",
+  "description": "Source-owned React and OpenTUI components and starter CLI.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chipguys2026/tcn.git"
+  },
+  "homepage": "https://github.com/chipguys2026/tcn#readme",
+  "bugs": {
+    "url": "https://github.com/chipguys2026/tcn/issues"
+  },
+  "bin": {
+    "tcn": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

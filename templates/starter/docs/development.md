@@ -12,7 +12,7 @@ bun run dev
 | Command | Purpose |
 | --- | --- |
 | `bun run dev` | Watch source, regenerate routes and restart the app. |
-| `bun run start` | Generate routes and run source once. |
+| `bun run start` | Run the production build. |
 | `bun run routes:generate` | Update the static route manifest. |
 | `bun run typecheck` | Generate routes and check TypeScript. |
 | `bun run lint` | Check source with Biome. |
@@ -20,7 +20,6 @@ bun run dev
 | `bun run test` | Generate routes and run Bun tests. |
 | `bun run check` | Run TypeScript, lint and tests. |
 | `bun run build` | Generate routes, typecheck and bundle the application. |
-| `bun run start:prod` | Run `dist/main.js`. |
 
 The dev process restarts on source changes. It does not preserve component state across restarts. Stop it before moving or renaming the project directory on Windows.
 
@@ -32,7 +31,7 @@ Components in `src/components/ui` and helpers in `src/lib/ui` are local source. 
 
 ## Run tests
 
-Tests are grouped under `tests/components`, `router`, `runtime`, `styling` and `tweak`. Type-only API fixtures are checked by TypeScript. Headless component tests use OpenTUI's test renderer and simulated keyboard/mouse input.
+Tests are grouped under `tests/components`, `runtime`, `styling` and `tweak`. Type-only API fixtures are checked by TypeScript. Headless component tests use OpenTUI's test renderer and simulated keyboard/mouse input.
 
 Run a specific suite while working:
 
@@ -40,7 +39,7 @@ Run a specific suite while working:
 bun test tests/components/button.test.tsx
 ```
 
-For layout or interaction changes, test observable rendering and input behavior and inspect the result in a real terminal. Wrap updates that trigger React state in `act`. The routing/watcher tests exercise additions, renames and recovery using temporary directories.
+For layout or interaction changes, test observable rendering and input behavior and inspect the result in a real terminal. Wrap updates that trigger React state in `act`.
 
 When removing Gallery or Tweak, follow the [cleanup guide](cleanup.md), including tests and shared fixture ownership.
 
@@ -49,7 +48,7 @@ When removing Gallery or Tweak, follow the [cleanup guide](cleanup.md), includin
 ```sh
 bun run check
 bun run build
-bun run start:prod
+bun run start
 ```
 
 The bundle at `dist/main.js` keeps OpenTUI, React and Zustand external. Deploy it with `package.json` and `bun.lock`, install runtime dependencies for the target platform, and run it with Bun. It is not a standalone binary.
@@ -58,6 +57,6 @@ The starter package is private by default. If you choose to distribute your appl
 
 ## Files to commit
 
-Keep source, tests, documentation, `bun.lock` and the generated route manifest in Git. For projects configured with TCN, also keep `tcn.json`, `.tcn/manifest.json` and `.tcn/schema.json`.
+Keep source, tests, documentation, `bun.lock` in Git. Ignore `.tcn-router/`. For projects configured with TCN, also keep `tcn.json`, `.tcn/manifest.json` and `.tcn/schema.json`.
 
 Dependencies, build output, coverage and local Tweak drafts are ignored. An explicit `design/component-review.json` export can be committed when it helps review a design.

@@ -6,6 +6,8 @@ Your application owns its copied component source. TCN uses the installed baseli
 
 Install the desired release's `.tgz` asset using your package manager, as described in [installation](installation.md). Each CLI contains one component snapshot. Updating the executable alone leaves your application unchanged.
 
+Check the [migration guide](migration.md) before updating installed source. Releases can change public APIs. For 0.4.0, update icon callers and review scroll sizing even if your project already uses `tcn.json` v2.
+
 ## Review and apply an update
 
 Commit your application's current state, then run these commands inside it:

@@ -18,7 +18,7 @@ export function Status() {
 }
 ```
 
-A nested `ThemeProvider` can select another theme for a section. Edit `src/lib/ui/styles.ts` to change the palettes. Components use semantic roles such as `primary`, `muted`, `destructive`, `popover` and `ring`.
+A nested `ThemeProvider` can select another theme for a section. Use `tcn theme apply --preset b27GcrRo` to restore the default shadcn palette, or edit `src/lib/ui/theme/colors.ts`. Components use semantic roles such as `primary`, `muted`, `destructive`, `popover` and `ring`.
 
 ## Use component props
 
@@ -48,7 +48,7 @@ On `InputGroup`, the prop controls the shared ring around its editors. Accessory
 
 ## Change source defaults
 
-Theme palettes and shared component defaults live in `src/lib/ui/styles.ts`. The file groups defaults by component and also provides the Button variant color resolver used by Badge. Components import these values directly.
+Shared component defaults live in `src/lib/ui/styles.ts`. The file groups defaults by component and also provides the Button variant color resolver used by Badge. Components import these values directly.
 
 Edit this shared file when a change should apply to every use of a component. Shared components inherit their own defaults: changing Button can also affect modal actions and other compositions that use Button.
 

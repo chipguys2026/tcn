@@ -7,16 +7,17 @@ A single-row action control with semantic variants and optional Nerd Font icons.
 ## Usage
 
 ```tsx
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { Button } from '@/components/ui/button'
 
-<Button icon="save" onPress={() => save()}>
+<Button icon={fa.save} onPress={() => save()}>
   Save
 </Button>
 ```
 
 ## API
 
-The `icon` prop accepts a built-in alias or a typed glyph imported from a Nerd Fonts set. See [icons](../icons.md) for installation and usage.
+The `icon` prop accepts a typed glyph imported from a Nerd Fonts set. See [icons](../icons.md) for installation and usage.
 
 Exports: `Button`.
 
@@ -46,8 +47,8 @@ type SharedProps = {
 
 type ButtonProps = SharedProps &
   (
-    | { children: string; icon?: IconValue; label?: string }
-    | { children?: never; icon: IconValue; label: string }
+    | { children: string; icon?: IconGlyph; label?: string }
+    | { children?: never; icon: IconGlyph; label: string }
   )
 ```
 

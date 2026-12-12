@@ -18,7 +18,7 @@ import {
   ItemTitle,
 } from '@/components/ui/item'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
-import { icons } from '@/lib/ui/icons'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
 
 function all(node: Renderable): Renderable[] {
@@ -34,7 +34,7 @@ for (const theme of ['light', 'dark'] as const) {
             <box padding={2}>
               <Item>
                 <ItemMedia variant="icon">
-                  <text>{icons.folder}</text>
+                  <text>{fa.folder}</text>
                 </ItemMedia>
                 <ItemContent>
                   <ItemTitle>Project</ItemTitle>
@@ -62,7 +62,7 @@ for (const theme of ['light', 'dark'] as const) {
           description = texts.find((node) =>
             node.plainText.startsWith('A terminal'),
           ),
-          icon = texts.find((node) => node.plainText === icons.folder)
+          icon = texts.find((node) => node.plainText === fa.folder)
         const action = setup.renderer.root.findDescendantById(
           'open',
         ) as BoxRenderable
@@ -105,7 +105,7 @@ test('Item header and footer stay outside the media/content/action row', async (
             <text>Header</text>
           </ItemHeader>
           <ItemMedia variant="icon">
-            <text>{icons.folder}</text>
+            <text>{fa.folder}</text>
           </ItemMedia>
           <ItemContent>
             <ItemTitle>Project</ItemTitle>
