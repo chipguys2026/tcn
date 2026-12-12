@@ -1,10 +1,9 @@
 import type { PropsWithChildren } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
+import { RovingGroup, useRovingItem } from '@/lib/ui/focus/roving-group'
 import { Pressable } from '@/lib/ui/pressable'
-import { RovingGroup, useRovingItem } from '@/lib/ui/roving-group'
-import type { SelectionProps } from '@/lib/ui/selection'
+import { type SelectionProps, useSelection } from '@/lib/ui/selection'
 import { useComponentStyles } from '@/lib/ui/style-review'
-import { useControllable } from '@/lib/ui/use-controllable'
 
 const [Context, useGroup] = createStrictContext<{
   selected: string[]
@@ -21,34 +20,9 @@ export function ToggleGroup(
 ) {
   const componentStyle = useComponentStyles('toggle-group')
 
-  const [value, setValue] = useControllable<string | string[]>(
-    props.value,
-    props.defaultValue ?? (props.type === 'multiple' ? [] : ''),
-    (next) => {
-      if (props.type === 'single' && typeof next === 'string')
-        props.onValueChange?.(next)
-      if (props.type === 'multiple' && Array.isArray(next))
-        props.onValueChange?.(next)
-    },
-  )
-  const selected = Array.isArray(value) ? value : [value]
+  const selection = useSelection(props, true)
   return (
-    <Context
-      value={{
-        selected,
-        disabled: props.disabled ?? false,
-        toggle: (item) =>
-          setValue(
-            props.type === 'single'
-              ? value === item
-                ? ''
-                : item
-              : selected.includes(item)
-                ? selected.filter((v) => v !== item)
-                : [...selected, item],
-          ),
-      }}
-    >
+    <Context value={{ ...selection, disabled: props.disabled ?? false }}>
       <RovingGroup orientation={props.orientation}>
         <box
           flexDirection={props.orientation === 'vertical' ? 'column' : 'row'}

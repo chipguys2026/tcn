@@ -1,13 +1,12 @@
 import { TextAttributes } from '@opentui/core'
 import { type PropsWithChildren, useState } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
-import { icons } from '@/lib/ui/icons'
+import { RovingGroup, useRovingItem } from '@/lib/ui/focus/roving-group'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { Pressable } from '@/lib/ui/pressable'
-import { RovingGroup, useRovingItem } from '@/lib/ui/roving-group'
-import type { SelectionProps } from '@/lib/ui/selection'
+import { type SelectionProps, useSelection } from '@/lib/ui/selection'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { useControllable } from '@/lib/ui/use-controllable'
 
 const [Context, useAccordion] = createStrictContext<{
   selected: string[]
@@ -25,35 +24,9 @@ export function Accordion(
 ) {
   const componentStyle = useComponentStyles('accordion')
 
-  const [value, setValue] = useControllable<string | string[]>(
-    props.value,
-    props.defaultValue ?? (props.type === 'multiple' ? [] : ''),
-    (next) => {
-      if (props.type === 'single' && typeof next === 'string')
-        props.onValueChange?.(next)
-      if (props.type === 'multiple' && Array.isArray(next))
-        props.onValueChange?.(next)
-    },
-  )
-  const selected = Array.isArray(value) ? value : [value]
+  const selection = useSelection(props, !!props.collapsible)
   return (
-    <Context
-      value={{
-        selected,
-        disabled: props.disabled ?? false,
-        toggle: (item) => {
-          if (props.type === 'single') {
-            if (value !== item || props.collapsible)
-              setValue(value === item ? '' : item)
-          } else
-            setValue(
-              selected.includes(item)
-                ? selected.filter((v) => v !== item)
-                : [...selected, item],
-            )
-        },
-      }}
-    >
+    <Context value={{ ...selection, disabled: props.disabled ?? false }}>
       <RovingGroup orientation="vertical" singleTabStop={false}>
         <box
           flexDirection="column"
@@ -155,9 +128,7 @@ export function AccordionTrigger({
           'text',
         )}
       >
-        {group.selected.includes(item.value)
-          ? icons.chevronUp
-          : icons.chevronDown}
+        {group.selected.includes(item.value) ? fa.chevron_up : fa.chevron_down}
       </text>
     </Pressable>
   )

@@ -1,4 +1,4 @@
-import { createFloatingFamily } from '@/lib/ui/floating'
+import { createFloatingFamily } from '@/lib/ui/overlay/floating'
 import { popoverDefaults } from '@/lib/ui/styles'
 
 const family = createFloatingFamily('Popover', {

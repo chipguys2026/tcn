@@ -1,3 +1,4 @@
+import type { BoxRenderable } from '@opentui/core'
 import {
   type KeyEvent,
   MouseButton,
@@ -5,6 +6,7 @@ import {
   type Renderable,
 } from '@opentui/core'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useFocusable } from './focus/use-focusable'
 
 type PressOptions = {
   disabled?: boolean
@@ -91,4 +93,32 @@ export function usePress<T extends Renderable>({
     },
   }
   return { hovered, pressed, cancelPress, handlers }
+}
+
+export function usePressable({
+  onPress,
+  activationKeys,
+  onBlur,
+  ...options
+}: PressOptions & Parameters<typeof useFocusable>[0]) {
+  const press = usePress<BoxRenderable>({
+    disabled: options.disabled,
+    onPress,
+    activationKeys,
+  })
+  const focus = useFocusable<BoxRenderable>({
+    ...options,
+    onBlur: () => {
+      press.cancelPress()
+      onBlur?.()
+    },
+  })
+  const { onMouseDown, ...events } = press.handlers
+  return {
+    ...focus,
+    hovered: press.hovered,
+    pressed: press.pressed,
+    events,
+    props: focus.getFocusProps({ onMouseDown }),
+  }
 }

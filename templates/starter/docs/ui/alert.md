@@ -7,9 +7,10 @@ An inline information or destructive message.
 ## Usage
 
 ```tsx
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert'
 
-<Alert icon="check">
+<Alert icon={fa.check}>
   <AlertTitle>Saved</AlertTitle>
   <AlertDescription>Your changes are available.</AlertDescription>
 </Alert>
@@ -17,13 +18,13 @@ import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert'
 
 ## API
 
-The `icon` prop accepts a built-in alias or a typed glyph from an installed Nerd Fonts set. See [icons](../icons.md).
+The `icon` prop accepts a typed glyph from an installed Nerd Fonts set. See [icons](../icons.md).
 
 Exports: `Alert`, `AlertTitle`, `AlertDescription`.
 
 | Component | Props contract |
 | --- | --- |
-| Alert | `PropsWithChildren<{ variant?: 'default' \| 'destructive' icon?: IconValue }>` |
+| Alert | `PropsWithChildren<{ variant?: 'default' \| 'destructive' icon?: IconGlyph }>` |
 | AlertTitle | `{ children: string }` |
 | AlertDescription | `{ children: string }` |
 

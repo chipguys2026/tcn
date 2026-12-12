@@ -20,7 +20,15 @@ type FocusContextValue = {
   announce: (label: string) => void
 }
 
-const FocusContext = createContext<FocusContextValue | null>(null)
+// Share the context identity with optional controls across package boundaries.
+// Only the context key is global; each provider owns its value.
+const focusKey = Symbol.for('tcn.focus-scope.v1')
+const restoreKey = Symbol.for('tcn.restore-focus.v1')
+const contexts = globalThis as typeof globalThis & {
+  [focusKey]?: React.Context<FocusContextValue | null>
+}
+contexts[focusKey] ??= createContext<FocusContextValue | null>(null)
+const FocusContext = contexts[focusKey]
 export const useFocusScope = () => useContext(FocusContext)
 
 export function revealFocusedNode(node: Renderable) {
@@ -83,7 +91,14 @@ export function FocusScope({
       register(node, tabStop = () => true) {
         coordinator.records.add(record)
         record.nodes.set(node, tabStop)
+        const target = node as Renderable & { [restoreKey]?: () => void }
+        target[restoreKey] = () => {
+          if (!coordinator.allowed(record) || !tabStop()) return
+          node.focus()
+          revealFocusedNode(node)
+        }
         return () => {
+          delete target[restoreKey]
           record.nodes.delete(node)
         }
       },

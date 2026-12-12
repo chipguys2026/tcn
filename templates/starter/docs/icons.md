@@ -1,18 +1,8 @@
 # Icons
 
-Use the built-in aliases for common actions or import typed glyphs from the complete Nerd Fonts catalog. The catalog requires TCN 0.2.0 or newer and includes **10,995 names across 17 sets**, pinned to Nerd Fonts **3.5.1**.
+Import typed glyphs from the complete Nerd Fonts catalog. The catalog requires TCN 0.2.0 or newer and includes **10,995 names across 17 sets**, pinned to Nerd Fonts **3.5.1**.
 
 Configure a Nerd Font in your terminal to display the glyphs. TCN supplies Unicode mappings, not font binaries. A different Nerd Fonts version may have different glyph coverage.
-
-## Use an existing alias
-
-```tsx
-import { Button } from '@/components/ui/button'
-
-<Button icon="save">Save</Button>
-```
-
-The 18 aliases remain available: `plus`, `search`, `close`, `check`, `info`, `error`, `minus`, `save`, `trash`, `refresh`, `arrowRight`, `arrowsHorizontal`, `arrowsVertical`, `folder`, `settings`, `menu`, `chevronDown` and `chevronUp`.
 
 ## Install a set
 
@@ -41,7 +31,7 @@ import { md } from '@/lib/ui/nerd-fonts/sets/md'
 <Button icon={md.account} label="Account" />
 ```
 
-Install Material Design with `tcn add icons/md` before using that example. `IconName` remains the legacy alias names. `IconValue` accepts an alias or an imported `IconGlyph`, so TypeScript checks both the set's property names and the component's icon prop.
+Install Material Design with `tcn add icons/md` before using that example. Icon props take `IconGlyph` from `@/lib/ui/icons`. Pass `fa.save` rather than the string `"save"`. Components that render their own glyphs install the corresponding sets automatically: Checkbox uses `fa` and Switch uses `ple`.
 
 Names beginning with a digit use bracket access, such as `fa['500px']`. Names displayed as `nf-fa-address_book` follow Nerd Fonts' cheat-sheet naming; pass the imported glyph rather than that name string to a component.
 

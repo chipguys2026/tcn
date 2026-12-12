@@ -1,0 +1,6 @@
+export { planAdd } from './commands/add.js'
+export { planExtra } from './commands/customize.js'
+export { diff } from './commands/diff.js'
+export { planInit } from './commands/init.js'
+export { planMigration } from './commands/migrate.js'
+export { planRemove } from './commands/remove.js'

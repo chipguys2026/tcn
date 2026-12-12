@@ -2,9 +2,91 @@ import { expect, test } from 'bun:test'
 import { type Renderable, ScrollBoxRenderable } from '@opentui/core'
 import { testRender } from '@opentui/react/test-utils'
 import { act } from 'react'
-import { ScrollAreaDemo } from '@/components/shared/component-demos/examples/scroll-area'
+import { ScrollAreaDemo } from '@/components/demo-scroll-area'
+import { ScrollArea } from '@/components/ui/scroll-area'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
+
+function findArea(node: Renderable): ScrollBoxRenderable | undefined {
+  if (node instanceof ScrollBoxRenderable) return node
+  for (const child of node.getChildren()) {
+    const area = findArea(child)
+    if (area) return area
+  }
+}
+
+test('ScrollArea fills remaining rows and shrinks on terminal resize', async () => {
+  const setup = await testRender(
+    <box width="100%" height="100%" flexDirection="column">
+      <box height={2} flexShrink={0} />
+      <ScrollArea>
+        <box height={80} flexShrink={0} />
+      </ScrollArea>
+    </box>,
+    { width: 80, height: 24 },
+  )
+  try {
+    for (const [width, height] of [
+      [80, 24],
+      [110, 40],
+      [40, 5],
+    ] as const) {
+      await act(async () => setup.resize(width, height))
+      await setup.renderOnce()
+      const area = findArea(setup.renderer.root)
+      expect([area?.width, area?.height]).toEqual([width, height - 2])
+    }
+  } finally {
+    act(() => setup.renderer.destroy())
+  }
+})
+
+test('an explicit width survives flex growth in a row', async () => {
+  const setup = await testRender(
+    <box flexDirection="row" width="100%" height="100%">
+      <ScrollArea width={30}>
+        <text>Side panel</text>
+      </ScrollArea>
+    </box>,
+    { width: 80, height: 24 },
+  )
+  try {
+    await setup.renderOnce()
+    const area = findArea(setup.renderer.root)
+    expect([area?.width, area?.height]).toEqual([30, 24])
+  } finally {
+    act(() => setup.renderer.destroy())
+  }
+})
+
+test('ScrollArea resolves percentage dimensions within explicit bounds', async () => {
+  const setup = await testRender(
+    <ScrollArea
+      width="50%"
+      height="50%"
+      minHeight={4}
+      maxHeight={12}
+      maxWidth={45}
+    >
+      <box height={80} flexShrink={0} />
+    </ScrollArea>,
+    { width: 80, height: 20 },
+  )
+  try {
+    for (const [width, height, w, h] of [
+      [80, 20, 40, 10],
+      [110, 40, 45, 12],
+      [40, 6, 20, 4],
+    ] as const) {
+      await act(async () => setup.resize(width, height))
+      await setup.renderOnce()
+      const area = findArea(setup.renderer.root)
+      expect([area?.width, area?.height]).toEqual([w, h])
+    }
+  } finally {
+    act(() => setup.renderer.destroy())
+  }
+})
 
 for (const theme of ['light', 'dark'] as const)
   for (const orientation of ['vertical', 'horizontal', 'both'] as const) {
@@ -12,23 +94,17 @@ for (const theme of ['light', 'dark'] as const)
       const setup = await testRender(
         <ThemeProvider theme={theme}>
           <FocusScope>
-            <box width={40} padding={2}>
+            <box width={40} height="100%" padding={2}>
               <ScrollAreaDemo initialOrientation={orientation} />
             </box>
           </FocusScope>
         </ThemeProvider>,
         { width: 50, height: 20, kittyKeyboard: true },
       )
-      let scroll: ScrollBoxRenderable | undefined
-      function find(node: Renderable) {
-        if (node instanceof ScrollBoxRenderable) scroll = node
-        for (const child of node.getChildren()) find(child)
-      }
       try {
         await setup.renderOnce()
-        find(setup.renderer.root)
-        if (!scroll) throw new Error('Missing scroll area')
-        const area: ScrollBoxRenderable = scroll
+        const area = findArea(setup.renderer.root)
+        if (!area) throw new Error('Missing scroll area')
         if (orientation !== 'vertical') {
           const bar = area._scrollState().bars[0]
           expect(bar.visible).toBe(true)
@@ -79,7 +155,7 @@ test('ScrollArea demo switches from vertical to horizontal without changing comp
   const setup = await testRender(
     <ThemeProvider theme="dark">
       <FocusScope>
-        <box padding={2}>
+        <box padding={2} height="100%">
           <ScrollAreaDemo />
         </box>
       </FocusScope>

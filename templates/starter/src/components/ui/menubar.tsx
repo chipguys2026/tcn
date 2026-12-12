@@ -9,10 +9,10 @@ import {
 } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
 import { useFocusScope } from '@/lib/ui/focus/focus-scope'
-import { createMenuFamily } from '@/lib/ui/menu'
+import { RovingGroup, useRovingItem } from '@/lib/ui/focus/roving-group'
+import { createMenuFamily } from '@/lib/ui/overlay/menu'
 import { PartBox, PartText } from '@/lib/ui/parts'
 import { Pressable, type PressableHandle } from '@/lib/ui/pressable'
-import { RovingGroup, useRovingItem } from '@/lib/ui/roving-group'
 import { menubarDefaults as d } from '@/lib/ui/styles'
 import { useControllable } from '@/lib/ui/use-controllable'
 

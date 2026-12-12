@@ -1,4 +1,5 @@
 // biome-ignore-all lint/a11y/noStaticElementInteractions: Native splitter handles support pointer dragging and keyboard resizing.
+
 import type { BoxRenderable, KeyEvent, MouseEvent } from '@opentui/core'
 import {
   Children,
@@ -8,9 +9,9 @@ import {
   useRef,
 } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
+import { useFocusRing } from '@/lib/ui/focus/focus-ring'
 import { useFocusable } from '@/lib/ui/focus/use-focusable'
-import { useFocusRing } from '@/lib/ui/focus-ring'
-import { icons } from '@/lib/ui/icons'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import {
   fitPanelLayout,
   type PanelLimit,
@@ -274,8 +275,8 @@ export function ResizableHandle({
   const line = Array.from({ length }, (_, i) =>
     withHandle && i === Math.floor(length / 2)
       ? horizontal
-        ? icons.arrowsHorizontal
-        : icons.arrowsVertical
+        ? fa.arrows_left_right
+        : fa.arrows_up_down
       : horizontal
         ? '│'
         : '─',

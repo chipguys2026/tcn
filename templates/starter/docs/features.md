@@ -75,12 +75,12 @@ Run `bun run dev` to discover the route and start the application. Add a navigat
 
 ```tsx
 import { Button } from '@/components/ui/button'
-import { useRouter } from '@/router'
+import { useRouter } from 'tcn-router/navigation'
 
 export function UsersLink() {
-  const { navigate } = useRouter()
+  const { push } = useRouter()
 
-  return <Button onPress={() => navigate('/users')}>Users</Button>
+  return <Button onPress={() => push('/users')}>Users</Button>
 }
 ```
 

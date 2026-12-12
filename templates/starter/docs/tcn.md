@@ -1,6 +1,6 @@
 # Manage component source with TCN
 
-This application owns its component source. TCN copies files into `src/components/ui` and `src/lib/ui`; application startup does not require the CLI.
+This application owns its component source. TCN copies files into `src/components/ui` and `src/lib/ui`; the built bundle runs directly with Bun. Project scripts use the development dependency `tcn`.
 
 Run the commands below from a project created or configured with TCN. If you copied the starter manually, run `tcn init` first.
 

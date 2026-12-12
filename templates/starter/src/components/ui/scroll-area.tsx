@@ -4,35 +4,54 @@ import {
   type ScrollBoxRenderable,
 } from '@opentui/core'
 import { type PropsWithChildren, type Ref, useImperativeHandle } from 'react'
+import { useFocusRing } from '@/lib/ui/focus/focus-ring'
 import {
   type FocusableHandle,
   useFocusable,
 } from '@/lib/ui/focus/use-focusable'
-import { useFocusRing } from '@/lib/ui/focus-ring'
 import { createHorizontalScrollbar } from '@/lib/ui/scrollbar'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { useTheme } from '@/lib/ui/theme/use-theme'
 export type ScrollAreaHandle = FocusableHandle & {
   scrollTo: (position: number) => void
 }
+type ScrollAreaLayout = Pick<
+  BoxOptions,
+  | 'width'
+  | 'height'
+  | 'minWidth'
+  | 'maxWidth'
+  | 'minHeight'
+  | 'maxHeight'
+  | 'flexGrow'
+  | 'flexShrink'
+  | 'flexBasis'
+>
 export function ScrollArea({
   children,
   width = '100%',
-  height = 8,
+  height,
+  flexGrow,
+  minWidth = 0,
+  maxWidth = flexGrow === undefined && width !== 'auto' ? width : '100%',
+  minHeight = 0,
+  maxHeight,
+  flexShrink = 1,
+  flexBasis,
   orientation = 'vertical',
   focusable = true,
   focusRing = true,
   label = 'Scroll area',
   ref,
-}: PropsWithChildren<{
-  width?: number | `${number}%`
-  height?: number
-  orientation?: 'horizontal' | 'vertical' | 'both'
-  focusable?: boolean
-  focusRing?: boolean
-  label?: string
-  ref?: Ref<ScrollAreaHandle>
-}>) {
+}: PropsWithChildren<
+  ScrollAreaLayout & {
+    orientation?: 'horizontal' | 'vertical' | 'both'
+    focusable?: boolean
+    focusRing?: boolean
+    label?: string
+    ref?: Ref<ScrollAreaHandle>
+  }
+>) {
   const componentStyle = useComponentStyles('scroll-area')
 
   const theme = useTheme()
@@ -58,9 +77,18 @@ export function ScrollArea({
   )
   const style = componentStyle(
     'ScrollArea',
-    { width, height, backgroundColor: theme.background },
+    {
+      width,
+      height,
+      minWidth,
+      maxWidth,
+      minHeight,
+      maxHeight,
+      backgroundColor: theme.background,
+    },
     'scrollbox',
   )
+  const viewportHeight = (style.height ?? height) as BoxOptions['height']
   const paintScrollbar = createHorizontalScrollbar(
     theme.muted,
     theme.mutedForeground,
@@ -68,9 +96,14 @@ export function ScrollArea({
   return (
     <box
       width={(style.width ?? width) as BoxOptions['width']}
-      height={(style.height ?? height) as BoxOptions['height']}
-      maxWidth="100%"
-      flexShrink={0}
+      height={viewportHeight}
+      minWidth={(style.minWidth ?? minWidth) as BoxOptions['minWidth']}
+      maxWidth={(style.maxWidth ?? maxWidth) as BoxOptions['maxWidth']}
+      minHeight={(style.minHeight ?? minHeight) as BoxOptions['minHeight']}
+      maxHeight={(style.maxHeight ?? maxHeight) as BoxOptions['maxHeight']}
+      flexGrow={flexGrow ?? (viewportHeight == null ? 1 : 0)}
+      flexShrink={flexShrink}
+      flexBasis={flexBasis ?? (viewportHeight == null ? 0 : 'auto')}
     >
       <scrollbox
         {...props}

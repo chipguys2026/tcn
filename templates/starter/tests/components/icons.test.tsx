@@ -6,6 +6,7 @@ import {
 } from '@opentui/core'
 import { testRender } from '@opentui/react/test-utils'
 import { act } from 'react'
+import { createNavigationStore, RouterView } from 'tcn-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { EmptyMedia } from '@/components/ui/empty'
@@ -14,26 +15,22 @@ import {
   iconsPerPage,
   searchIcons,
 } from '@/features/gallery/utils/icon-catalog'
-import { icons, resolveIcon } from '@/lib/ui/icons'
 import { iconSets, nerdFontsVersion } from '@/lib/ui/nerd-fonts'
 import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { md } from '@/lib/ui/nerd-fonts/sets/md'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
-import { createNavigationStore } from '@/router/navigation-store'
-import { RouterView } from '@/router/router-view'
+import { routeManifest } from '../../.tcn-router/routes.generated'
 
 function all(node: Renderable): Renderable[] {
   return [node, ...node.getChildren().flatMap(all)]
 }
 
-test('the complete catalog retains namespaces, aliases, codepoints and the legacy aliases', () => {
+test('the complete catalog retains namespaces, upstream aliases and codepoints', () => {
   expect(nerdFontsVersion).toBe('3.5.1')
   expect(Object.keys(iconSets)).toHaveLength(17)
   expect(catalogIcons).toHaveLength(10995)
   expect(new Set(catalogIcons.map((icon) => icon.glyph)).size).toBe(10617)
-  expect(Object.keys(icons)).toHaveLength(18)
-  expect(resolveIcon('save')).toBe('\uf0c7')
-  expect(resolveIcon(fa.address_book)).toBe(fa.address_book)
+  expect(fa.save).toBe(fa.floppy_disk)
   expect(
     searchIcons('nf-fa-address_book').some(
       (icon) => icon.name === 'address_book',
@@ -61,7 +58,10 @@ for (const [width, height] of [
 ] as const) {
   test(`icon browser keeps search, results and copy controls available at ${width}x${height}`, async () => {
     const setup = await testRender(
-      <RouterView store={createNavigationStore('/gallery/icons')} />,
+      <RouterView
+        manifest={routeManifest}
+        store={createNavigationStore('/gallery/icons')}
+      />,
       { width, height, kittyKeyboard: true },
     )
     try {
@@ -83,11 +83,11 @@ for (const [width, height] of [
   })
 }
 
-test('existing components render typed catalog glyphs and legacy aliases', async () => {
+test('existing components render typed glyphs from multiple sets', async () => {
   const setup = await testRender(
     <ThemeProvider theme="dark">
       <box flexDirection="column" gap={1}>
-        <Button icon="save">Save</Button>
+        <Button icon={fa.save}>Save</Button>
         <Button icon={fa.address_book}>Contacts</Button>
         <Alert icon={md.account}>
           <AlertDescription>Account details</AlertDescription>
@@ -100,7 +100,7 @@ test('existing components render typed catalog glyphs and legacy aliases', async
   try {
     await act(async () => setup.renderOnce())
     const frame = setup.captureCharFrame()
-    expect(frame).toContain(icons.save)
+    expect(frame).toContain(fa.save)
     expect(frame).toContain(fa.address_book)
     expect(frame).toContain(md.account)
   } finally {
@@ -110,11 +110,14 @@ test('existing components render typed catalog glyphs and legacy aliases', async
 
 test('the icon browser paginates, filters sets, previews and copies names, glyphs and usage', async () => {
   const store = createNavigationStore('/gallery/icons')
-  const setup = await testRender(<RouterView store={store} />, {
-    width: 100,
-    height: 36,
-    kittyKeyboard: true,
-  })
+  const setup = await testRender(
+    <RouterView manifest={routeManifest} store={store} />,
+    {
+      width: 100,
+      height: 36,
+      kittyKeyboard: true,
+    },
+  )
   const clipboard = spyOn(
     setup.renderer,
     'copyToClipboardOSC52',

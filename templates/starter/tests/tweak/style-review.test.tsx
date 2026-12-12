@@ -6,8 +6,9 @@ import { join } from 'node:path'
 import type { BoxRenderable } from '@opentui/core'
 import { testRender } from '@opentui/react/test-utils'
 import { act, useRef, useState } from 'react'
+import { createNavigationStore, RouteContext } from 'tcn-router'
 import { TweakPage } from '@/app/tweak/page'
-import { styleDemos } from '@/components/shared/component-demos/catalog'
+import { styleDemos } from '@/components/demo-catalog'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import {
@@ -41,8 +42,6 @@ import {
   StyleReviewProvider,
 } from '@/lib/ui/style-review'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
-import { RouteContext } from '@/router/context'
-import { createNavigationStore } from '@/router/navigation-store'
 
 test('popup sizing proposals preserve auto dimensions and trigger minimums', () => {
   const document = emptyReview()

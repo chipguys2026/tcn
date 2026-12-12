@@ -1,4 +1,5 @@
 // biome-ignore-all lint/correctness/noComponentHookFactories: Fixtures are created once per test outside React render.
+
 import { expect, test } from 'bun:test'
 import type {
   BoxRenderable,
@@ -8,7 +9,8 @@ import type {
 import { ManualClock } from '@opentui/core/testing'
 import { testRender } from '@opentui/react/test-utils'
 import { act, type ReactNode, useState } from 'react'
-import { demos } from '@/components/shared/component-demos/catalog'
+import { createNavigationStore, RouterView } from 'tcn-router'
+import { demos } from '@/components/demo-catalog'
 import {
   Accordion,
   AccordionContent,
@@ -86,12 +88,12 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
-import { overlayRect } from '@/lib/ui/overlay'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
+import { overlayRect } from '@/lib/ui/overlay/overlay'
 import { StyleReviewProvider } from '@/lib/ui/style-review'
 import type { ThemeName } from '@/lib/ui/styles'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
-import { createNavigationStore } from '@/router/navigation-store'
-import { RouterView } from '@/router/router-view'
+import { routeManifest } from '../../.tcn-router/routes.generated'
 
 async function render(
   children: ReactNode,
@@ -271,10 +273,13 @@ test('overlay placement flips and clamps within small terminals', () => {
 // Visits every family; cold Windows runners also initialize native/highlighter resources.
 test('catalog routes expose every demo and the composed review', async () => {
   const store = createNavigationStore('/gallery')
-  const setup = await testRender(<RouterView store={store} />, {
-    width: 80,
-    height: 24,
-  })
+  const setup = await testRender(
+    <RouterView manifest={routeManifest} store={store} />,
+    {
+      width: 80,
+      height: 24,
+    },
+  )
   try {
     await setup.renderOnce()
     expect(setup.captureCharFrame()).toContain('51 available')
@@ -635,14 +640,14 @@ test('disclosures place toggles at the right edge and preserve their intended hi
     let y = lines.findIndex((line) => line.includes('Section heading'))
     const left = lines[y]?.indexOf('Section heading') ?? -1
     expect(left).toBeGreaterThanOrEqual(0)
-    expect(lines[y]?.[left + 29]).toBe('\uf077')
+    expect(lines[y]?.[left + 29]).toBe(fa.chevron_up)
     expect(setup.captureCharFrame()).toContain('Accordion answer')
     await act(async () => setup.mockMouse.click(left + 20, y - 1))
     await act(async () => setup.renderOnce())
     expect(setup.captureCharFrame()).not.toContain('Accordion answer')
     lines = setup.captureCharFrame().split('\n')
     y = lines.findIndex((line) => line.includes('Details heading'))
-    expect(lines[y]?.[left + 28]).toBe('\uf078')
+    expect(lines[y]?.[left + 28]).toBe(fa.chevron_down)
     await act(async () => setup.mockMouse.click(left, y))
     await act(async () => setup.renderOnce())
     expect(setup.captureCharFrame()).not.toContain('Collapsible answer')

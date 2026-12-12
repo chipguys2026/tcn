@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { useRouter } from 'tcn-router/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { useRouter } from '@/router/index'
 
 export default function InputGalleryPage() {
   const theme = useTheme()
@@ -84,7 +85,7 @@ export default function InputGalleryPage() {
               onSubmit={setSubmitted}
             />
             <box flexDirection="row" gap={3} flexWrap="wrap">
-              <Button icon="check" onPress={() => setSubmitted(name)}>
+              <Button icon={fa.check} onPress={() => setSubmitted(name)}>
                 Submit name
               </Button>
               <Button variant="secondary" onPress={() => setName('')}>
@@ -96,7 +97,7 @@ export default function InputGalleryPage() {
             </box>
             <Button
               variant="link"
-              icon="check"
+              icon={fa.check}
               onPress={() => navigate('/gallery/checkbox')}
             >
               Checkbox gallery

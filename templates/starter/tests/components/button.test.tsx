@@ -1,4 +1,5 @@
 // biome-ignore-all lint/correctness/noComponentHookFactories: Test fixtures are instantiated once, outside React render.
+
 import { expect, test } from 'bun:test'
 import {
   type BoxRenderable,
@@ -8,14 +9,14 @@ import {
 } from '@opentui/core'
 import { testRender } from '@opentui/react/test-utils'
 import { act, createRef, type ReactNode, useState } from 'react'
+import { createNavigationStore, RouterView } from 'tcn-router'
 import { Button, type ButtonHandle } from '@/components/ui/button'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
-import { icons } from '@/lib/ui/icons'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import type { ButtonVariant } from '@/lib/ui/styles'
 import { type ThemeName, themes } from '@/lib/ui/styles'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
-import { createNavigationStore } from '@/router/navigation-store'
-import { RouterView } from '@/router/router-view'
+import { routeManifest } from '../../.tcn-router/routes.generated'
 
 async function render(
   children: ReactNode,
@@ -95,16 +96,16 @@ test('renders typed Nerd Font icons alone or with text, and exposes their label 
   const ref = createRef<ButtonHandle>()
   const setup = await render(
     <>
-      <Button id="icon" ref={ref} icon="search" label="Search files" />
-      <Button id="with-icon" icon="plus">
+      <Button id="icon" ref={ref} icon={fa.search} label="Search files" />
+      <Button id="with-icon" icon={fa.plus}>
         Create
       </Button>
     </>,
   )
   try {
     const frame = await setup.frame()
-    expect(frame).toContain(icons.search)
-    expect(frame).toContain(`${icons.plus} Create`)
+    expect(frame).toContain(fa.search)
+    expect(frame).toContain(`${fa.plus} Create`)
     expect(setup.node('icon').width).toBe(3)
     expect(ref.current?.label).toBe('Search files')
   } finally {
@@ -342,10 +343,13 @@ test('long labels truncate to the container and Unicode labels use terminal cell
 
 test('home gallery button navigates through its owning router', async () => {
   const store = createNavigationStore('/')
-  const setup = await testRender(<RouterView store={store} />, {
-    width: 80,
-    height: 24,
-  })
+  const setup = await testRender(
+    <RouterView manifest={routeManifest} store={store} />,
+    {
+      width: 80,
+      height: 24,
+    },
+  )
   try {
     await setup.renderOnce()
     await act(async () => setup.mockInput.pressEnter())
@@ -365,10 +369,13 @@ test.each([
   'gallery supports keyboard navigation and activation at %sx%s',
   async (width, height) => {
     const store = createNavigationStore('/gallery/button')
-    const setup = await testRender(<RouterView store={store} />, {
-      width,
-      height,
-    })
+    const setup = await testRender(
+      <RouterView manifest={routeManifest} store={store} />,
+      {
+        width,
+        height,
+      },
+    )
     try {
       await setup.renderOnce()
       expect(setup.captureCharFrame()).toContain('Button gallery /')

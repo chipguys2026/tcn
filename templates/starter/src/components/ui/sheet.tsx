@@ -1,5 +1,5 @@
-import type { FloatingContentProps } from '@/lib/ui/floating'
-import { createFloatingFamily } from '@/lib/ui/floating'
+import type { FloatingContentProps } from '@/lib/ui/overlay/floating'
+import { createFloatingFamily } from '@/lib/ui/overlay/floating'
 
 const family = createFloatingFamily('Sheet', {
   modal: true,
@@ -20,4 +20,4 @@ export {
   FloatingFooter as SheetFooter,
   FloatingHeader as SheetHeader,
   FloatingTitle as SheetTitle,
-} from '@/lib/ui/floating'
+} from '@/lib/ui/overlay/floating'

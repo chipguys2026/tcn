@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useRouter } from 'tcn-router/navigation'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardTitle } from '@/components/ui/card'
@@ -23,9 +24,8 @@ import {
 } from '@/components/ui/table'
 import { Textarea } from '@/components/ui/textarea'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { useRouter } from '@/router/index'
 export default function ShowcasePage() {
-  const { navigate } = useRouter()
+  const { push } = useRouter()
   const theme = useTheme()
   const [name, setName] = useState(''),
     [notes, setNotes] = useState(''),
@@ -57,7 +57,7 @@ export default function ShowcasePage() {
         Composed review / project management
       </text>
       <box flexDirection="row" gap={2}>
-        <Button autoFocus onPress={() => navigate('/gallery')}>
+        <Button autoFocus onPress={() => push('/gallery')}>
           Catalog
         </Button>
         <Button variant="secondary" onPress={() => setPalette(true)}>
@@ -163,7 +163,7 @@ export default function ShowcasePage() {
           <CommandItem
             onSelect={() => {
               setPalette(false)
-              navigate('/gallery')
+              push('/gallery')
             }}
           >
             Open component catalog

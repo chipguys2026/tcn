@@ -9,7 +9,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import { styleDemos } from '@/components/shared/component-demos/catalog'
+import { useRouter } from 'tcn-router/navigation'
+import { styleDemos } from '@/components/demo-catalog'
 import { Button, type ButtonHandle } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -53,7 +54,6 @@ import {
 import { type ThemeName, themes } from '@/lib/ui/styles'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { useRouter } from '@/router/index'
 
 function ReviewPreview({
   name,
@@ -220,7 +220,7 @@ function TweakContent({
   storageDirectory?: string
 } = {}) {
   const paths = useMemo(() => reviewPaths(storageDirectory), [storageDirectory])
-  const { navigate } = useRouter(),
+  const { push } = useRouter(),
     theme = useTheme(),
     dimensions = useTerminalDimensions(),
     renderer = useRenderer()
@@ -409,7 +409,7 @@ function TweakContent({
           ref={editorEntry}
           autoFocus
           variant="secondary"
-          onPress={() => navigate('/gallery')}
+          onPress={() => push('/gallery')}
         >
           Catalog
         </Button>
@@ -769,10 +769,12 @@ function TweakContent({
     </box>
   )
 }
-export function TweakPage(props: { storageDirectory?: string } = {}) {
+export function TweakPage({
+  storageDirectory,
+}: Partial<PageProps<'/tweak'>> & { storageDirectory?: string } = {}) {
   return (
     <ComponentStylesProvider profiles={null}>
-      <TweakContent {...props} />
+      <TweakContent storageDirectory={storageDirectory} />
     </ComponentStylesProvider>
   )
 }

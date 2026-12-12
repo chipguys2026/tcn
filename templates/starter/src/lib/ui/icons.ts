@@ -1,31 +1,6 @@
-// Nerd Fonts 3.5.1, Font Awesome glyph set. Requires a terminal Nerd Font.
-export const icons = {
-  plus: '\uf067',
-  search: '\uf002',
-  close: '\uf00d',
-  check: '\uf00c',
-  info: '\uf05a',
-  error: '\uf057',
-  minus: '\uf068',
-  save: '\uf0c7',
-  trash: '\uf1f8',
-  refresh: '\uf021',
-  arrowRight: '\uf061',
-  arrowsHorizontal: '\uf07e',
-  arrowsVertical: '\uf07d',
-  folder: '\uf07b',
-  settings: '\uf013',
-  menu: '\uf0c9',
-  chevronDown: '\uf078',
-  chevronUp: '\uf077',
-} as const
-
-export type IconName = keyof typeof icons
-
 declare const nerdFontGlyph: unique symbol
 /** A glyph from a generated, typed Nerd Fonts set. */
 export type IconGlyph = string & { readonly [nerdFontGlyph]: true }
-export type IconValue = IconName | IconGlyph
 
 export function defineIconSet<const T extends Record<string, string>>(
   glyphs: T,
@@ -34,13 +9,6 @@ export function defineIconSet<const T extends Record<string, string>>(
     readonly [K in keyof T]: IconGlyph
   }
 }
-
-export function resolveIcon(value: IconValue): string {
-  return Object.hasOwn(icons, value) ? icons[value as IconName] : value
-}
-
-// Nerd Fonts Powerline Extra: left/right solid semicircles, one terminal cell each.
-export const pillCaps = { left: '\ue0b6', right: '\ue0b4' } as const
 
 /* Nerd Fonts glyph mapping data, MIT License.
 Copyright (c) 2014 Ryan L McIntyre

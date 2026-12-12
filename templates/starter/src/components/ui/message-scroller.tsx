@@ -7,8 +7,8 @@ import {
   useState,
 } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
+import { useFocusRing } from '@/lib/ui/focus/focus-ring'
 import { useFocusable } from '@/lib/ui/focus/use-focusable'
-import { useFocusRing } from '@/lib/ui/focus-ring'
 import { PartBox } from '@/lib/ui/parts'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { messageScrollerDefaults as d } from '@/lib/ui/styles'

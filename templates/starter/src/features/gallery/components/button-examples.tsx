@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { useRouter } from 'tcn-router/navigation'
 import { Button } from '@/components/ui/button'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import type { ButtonVariant } from '@/lib/ui/styles'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { useRouter } from '@/router/index'
 
 const variants: ButtonVariant[] = [
   'default',
@@ -69,14 +70,14 @@ export default function GalleryPage() {
                 </Button>
                 <Button
                   variant={variant}
-                  icon="plus"
+                  icon={fa.plus}
                   onPress={() => activate(`${variant}: Create`)}
                 >
                   Create
                 </Button>
                 <Button
                   variant={variant}
-                  icon="search"
+                  icon={fa.search}
                   label={`${variant}: Search`}
                   onPress={() => activate(`${variant}: Search`)}
                 />
@@ -97,18 +98,18 @@ export default function GalleryPage() {
               >
                 Save
               </Button>
-              <Button variant="secondary" icon="plus" disabled>
+              <Button variant="secondary" icon={fa.plus} disabled>
                 Create
               </Button>
               <Button
                 variant="ghost"
-                icon="search"
+                icon={fa.search}
                 label="Disabled search"
                 disabled
               />
             </box>
             <box flexDirection="row" gap={3} flexWrap="wrap">
-              <Button icon="save" onPress={() => activate('Saved changes')}>
+              <Button icon={fa.save} onPress={() => activate('Saved changes')}>
                 Save changes
               </Button>
               <Button variant="secondary" onPress={() => activate('Cancelled')}>
@@ -116,7 +117,7 @@ export default function GalleryPage() {
               </Button>
               <Button
                 variant="destructive"
-                icon="trash"
+                icon={fa.trash}
                 onPress={() => activate('Delete pressed (demo only)')}
               >
                 Delete
@@ -124,14 +125,14 @@ export default function GalleryPage() {
             </box>
             <Button
               variant="link"
-              icon="arrowRight"
+              icon={fa.arrow_right}
               onPress={() => navigate('/gallery/input')}
             >
               Input gallery
             </Button>
             <Button
               variant="link"
-              icon="check"
+              icon={fa.check}
               onPress={() => navigate('/gallery/checkbox')}
             >
               Checkbox gallery

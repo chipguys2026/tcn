@@ -14,8 +14,8 @@ import {
   chartRuns,
 } from '@/lib/ui/chart-model'
 import { createStrictContext } from '@/lib/ui/create-context'
+import { useFocusRing } from '@/lib/ui/focus/focus-ring'
 import { useFocusable } from '@/lib/ui/focus/use-focusable'
-import { useFocusRing } from '@/lib/ui/focus-ring'
 import { PartBox, PartText } from '@/lib/ui/parts'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { chartDefaults as d } from '@/lib/ui/styles'

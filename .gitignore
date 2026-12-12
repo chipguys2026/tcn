@@ -14,7 +14,7 @@ templates/starter/design/*.tmp
 
 # Temporary files from CLI writes and route generation
 *.tcn-*.tmp
-src/router/routes.generated.ts.tmp
+.tcn-router/
 
 # Logs and OS files
 *.log

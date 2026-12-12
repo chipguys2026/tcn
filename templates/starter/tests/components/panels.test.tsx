@@ -1,4 +1,5 @@
 // biome-ignore-all lint/correctness/noComponentHookFactories: Fixtures are instantiated once per test outside render.
+
 import { expect, test } from 'bun:test'
 import type { BoxRenderable, Renderable } from '@opentui/core'
 import { testRender } from '@opentui/react/test-utils'
@@ -23,6 +24,7 @@ import {
 } from '@/components/ui/sidebar'
 import { Slider } from '@/components/ui/slider'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import {
   feasiblePanelLimits,
   fitPanelLayout,
@@ -360,7 +362,7 @@ for (const theme of ['light', 'dark'] as const) {
               <SidebarMenuItem>
                 <SidebarMenuButton
                   id="projects"
-                  icon="folder"
+                  icon={fa.folder}
                   isActive
                   onPress={() => selections++}
                 >
@@ -455,7 +457,7 @@ test('a narrow sidebar redirects hidden autofocus and expands on resize without 
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton icon="folder">Projects</SidebarMenuButton>
+              <SidebarMenuButton icon={fa.folder}>Projects</SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
@@ -493,7 +495,7 @@ test('sidebar constrained by a narrow terminal leaves room for its inset and con
         <SidebarContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton icon="folder">Projects</SidebarMenuButton>
+              <SidebarMenuButton icon={fa.folder}>Projects</SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>

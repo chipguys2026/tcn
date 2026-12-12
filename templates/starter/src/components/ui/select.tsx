@@ -1,8 +1,9 @@
 import { Children, isValidElement, type PropsWithChildren, useRef } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
-import { Overlay, type PopupSizing } from '@/lib/ui/overlay'
+import { RovingGroup, useRovingItem } from '@/lib/ui/focus/roving-group'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
+import { Overlay, type PopupSizing } from '@/lib/ui/overlay/overlay'
 import { Pressable, type PressableHandle } from '@/lib/ui/pressable'
-import { RovingGroup, useRovingItem } from '@/lib/ui/roving-group'
 import { useComponentStyles, useStyleReview } from '@/lib/ui/style-review'
 import { selectDefaults } from '@/lib/ui/styles'
 import { useTheme } from '@/lib/ui/theme/use-theme'
@@ -129,7 +130,7 @@ export function SelectValue({
         { fg: state.value ? theme.foreground : theme.mutedForeground },
         'text',
       )}
-    >{`${state.labels.get(state.value) ?? (state.value || placeholder)} \uf0d7`}</text>
+    >{`${state.labels.get(state.value) ?? (state.value || placeholder)} ${fa.caret_down}`}</text>
   )
 }
 export function SelectContent({
@@ -176,7 +177,7 @@ export function SelectItem({
         state.select(value)
         state.setOpen(false)
       }}
-    >{`${state.value === value ? '\uf00c' : ' '} ${children}`}</Pressable>
+    >{`${state.value === value ? fa.check : ' '} ${children}`}</Pressable>
   )
 }
 export function SelectGroup({ children }: PropsWithChildren) {

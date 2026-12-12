@@ -6,12 +6,13 @@ TCN distributes source-owned React/OpenTUI components and a terminal application
 
 ## Project structure
 
-- `src/`: Node-compatible CLI, source ownership and file transactions.
+- `packages/tcn-router/`: runtime, compiler and Bun application tooling.
+- `packages/tcn/src/`: Node-compatible CLI, source ownership and file transactions.
 - `scripts/`: registry compilation, icon generation, packaging and release tooling.
 - `tests/`: CLI, registry and release tests.
 - `templates/starter/`: standalone application, docs and tests; follow its [AGENTS.md](templates/starter/AGENTS.md).
 - `registry/nerd-fonts/`: pinned upstream data and notices.
-- `schemas/`: CLI configuration JSON Schema.
+- `packages/tcn/schemas/`: CLI configuration JSON Schema.
 - `docs/`: CLI and contributor documentation.
 
 See [repository structure](docs/project-structure.md). Create directories for actual code, not to fill out a conceptual architecture.

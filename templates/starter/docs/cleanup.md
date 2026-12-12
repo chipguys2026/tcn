@@ -7,7 +7,7 @@ Gallery and Tweak help explore controls and preview styling. Keep them during de
 1. Replace `src/app/page.tsx` with your entry screen and remove links to Gallery/Tweak.
 2. Delete `src/app/gallery` and `src/app/tweak`.
 3. Delete `src/features/gallery` and `src/features/tweak`.
-4. Delete `src/components/shared/component-demos`, shared by both tools.
+4. Delete `src/components/demo-*.tsx`, shared by both tools.
 5. Remove tool-specific tests and update route expectations in `tests/runtime/project-structure.test.ts`. Some component/styling tests use demo or Tweak fixtures; replace those fixtures to retain their regression coverage.
 6. Remove optional design proposals/drafts and tool docs you no longer need. Preserve notices for glyph data you retain.
 7. Run `bun run routes:generate`, `bun run check` and `bun run build`. Resolve remaining imports and documentation links.
@@ -16,7 +16,7 @@ Keep renderer lifecycle, root layout/error handling, router, controls and founda
 
 ## Keep one tool
 
-Both tools depend on `src/components/shared/component-demos`; keep it while either tool uses it. You can remove either tool independently. Update Home links, route assertions, relevant tests and docs for the tool removed.
+Both tools depend on `src/components/demo-*.tsx`; keep it while either tool uses it. You can remove either tool independently. Update Home links, route assertions, relevant tests and docs for the tool removed.
 
 ## Trim unused source
 

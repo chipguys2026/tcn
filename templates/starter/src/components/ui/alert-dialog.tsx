@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react'
-import { createFloatingFamily } from '@/lib/ui/floating'
+import { createFloatingFamily } from '@/lib/ui/overlay/floating'
 
 const family = createFloatingFamily('AlertDialog', {
   modal: true,
@@ -24,4 +24,4 @@ export {
   FloatingFooter as AlertDialogFooter,
   FloatingHeader as AlertDialogHeader,
   FloatingTitle as AlertDialogTitle,
-} from '@/lib/ui/floating'
+} from '@/lib/ui/overlay/floating'

@@ -54,6 +54,7 @@ jobs:
       - run: bun run check
       - run: bun install --frozen-lockfile --cwd templates/starter
       - run: bun run template:check
+      - run: bun run --cwd templates/starter build
       - id: pack
         run: bun run pack:release
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -87,7 +88,8 @@ jobs:
         with:
           name: release-package
           path: artifacts/release/
-      - run: bun scripts/smoke.ts --full
+      - name: Verify CLI and router archives in standalone and embedded apps
+        run: bun scripts/smoke.ts --full
 
   ci:
     name: ci

@@ -8,6 +8,8 @@ Tab moves to the next enabled control; Shift+Tab moves to the previous one. Read
 
 Use FocusScope to define a traversal region when a screen needs one. See [architecture](architecture.md#component-foundations) when maintaining the underlying focus and activation systems.
 
+`Link` from `tcn-router/link` joins the same traversal order as Button. Enter or Space follows the link. Give controls stable, unique IDs such as `<Link id="settings" href="/settings">Settings</Link>` after creating that route. Back and Forward can restore the previously focused ID when it is mounted and eligible. A trapped scope keeps traversal inside it. Without a scope, links use a renderer-local link order.
+
 ## Keyboard conventions
 
 | Control | Convention |

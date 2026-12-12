@@ -1,9 +1,9 @@
-import { demos } from '@/components/shared/component-demos/catalog'
+import { useRouter } from 'tcn-router/navigation'
+import { demos } from '@/components/demo-catalog'
 import { Button } from '@/components/ui/button'
 import { useTheme } from '@/lib/ui/theme/use-theme'
-import { useRouter } from '@/router/index'
 export default function ComponentCatalogPage() {
-  const { navigate } = useRouter()
+  const { push } = useRouter()
   const theme = useTheme()
   return (
     <box flexGrow={1} minHeight={0} flexDirection="column" padding={1} gap={1}>
@@ -13,16 +13,16 @@ export default function ComponentCatalogPage() {
       <text fg={theme.mutedForeground} height={1} flexShrink={0} truncate>
         Tab: navigate | Enter: open | Mouse wheel: scroll
       </text>
-      <Button autoFocus variant="secondary" onPress={() => navigate('/')}>
+      <Button autoFocus variant="secondary" onPress={() => push('/')}>
         Home
       </Button>
-      <Button variant="secondary" onPress={() => navigate('/gallery/showcase')}>
+      <Button variant="secondary" onPress={() => push('/gallery/showcase')}>
         Composed review: form / table / palette
       </Button>
-      <Button variant="secondary" onPress={() => navigate('/tweak')}>
+      <Button variant="secondary" onPress={() => push('/tweak')}>
         Tweak / design component defaults
       </Button>
-      <Button variant="secondary" onPress={() => navigate('/gallery/icons')}>
+      <Button variant="secondary" onPress={() => push('/gallery/icons')}>
         Nerd Fonts / browse and copy icons
       </Button>
       <scrollbox
@@ -39,7 +39,7 @@ export default function ComponentCatalogPage() {
             <Button
               key={demo.name}
               variant="secondary"
-              onPress={() => navigate(`/gallery/${demo.name}`)}
+              onPress={() => push(`/gallery/${demo.name}`)}
             >
               {demo.name}
             </Button>

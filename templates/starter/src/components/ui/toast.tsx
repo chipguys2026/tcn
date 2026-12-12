@@ -1,4 +1,5 @@
 // biome-ignore-all lint/a11y/noStaticElementInteractions: Native toast hover events pause its renderer-clock timer.
+
 import type { BoxRenderable } from '@opentui/core'
 import {
   createPortal,
@@ -15,7 +16,7 @@ import {
 } from 'react'
 import { createStrictContext } from '@/lib/ui/create-context'
 import { getFocusCoordinator } from '@/lib/ui/focus/coordinator'
-import { icons } from '@/lib/ui/icons'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { PartBox, PartText } from '@/lib/ui/parts'
 import { useComponentStyles, useStyleReview } from '@/lib/ui/style-review'
 import { toastDefaults } from '@/lib/ui/styles'
@@ -233,7 +234,7 @@ export function ToastIcon() {
         height={1}
         fg={variant === 'destructive' ? theme.destructive : theme.foreground}
       >
-        {variant === 'destructive' ? icons.error : icons.info}
+        {variant === 'destructive' ? fa.times_circle : fa.circle_info}
       </PartText>
     </PartBox>
   )
@@ -285,7 +286,7 @@ export function ToastClose({
   const state = useToastState()
   return (
     <Button
-      icon="close"
+      icon={fa.xmark}
       label={label}
       variant="ghost"
       onFocus={() => state.focus(true)}

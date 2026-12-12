@@ -1,8 +1,10 @@
 // biome-ignore-all lint/correctness/noComponentHookFactories: Fixtures are created once per test, outside React render.
+
 import { expect, test } from 'bun:test'
 import { type BoxRenderable, RGBA } from '@opentui/core'
 import { testRender } from '@opentui/react/test-utils'
 import { act, createRef, type ReactNode, useState } from 'react'
+import { createNavigationStore, RouterView } from 'tcn-router'
 import { Button } from '@/components/ui/button'
 import {
   Checkbox,
@@ -11,11 +13,10 @@ import {
 } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
-import { icons } from '@/lib/ui/icons'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { type ThemeName, themes } from '@/lib/ui/styles'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
-import { createNavigationStore } from '@/router/navigation-store'
-import { RouterView } from '@/router/router-view'
+import { routeManifest } from '../../.tcn-router/routes.generated'
 
 async function render(children: ReactNode, theme: ThemeName = 'dark') {
   const setup = await testRender(
@@ -64,11 +65,11 @@ for (const theme of ['light', 'dark'] as const) {
         ).toBe(true)
         const frame = await setup.frame()
         expect(frame).toContain('Choice')
-        if (state === true) expect(frame).toContain(icons.check)
-        if (state === 'indeterminate') expect(frame).toContain(icons.minus)
+        if (state === true) expect(frame).toContain(fa.check)
+        if (state === 'indeterminate') expect(frame).toContain(fa.minus)
         if (state === false) {
-          expect(frame).not.toContain(icons.check)
-          expect(frame).not.toContain(icons.minus)
+          expect(frame).not.toContain(fa.check)
+          expect(frame).not.toContain(fa.minus)
         }
       } finally {
         setup.destroy()
@@ -95,9 +96,9 @@ test('uncontrolled toggles work for rapid Space presses and callbacks are edit-o
       setup.mockInput.pressKey(' ')
     })
     expect(changes).toEqual([true, false])
-    expect(await setup.frame()).not.toContain(icons.check)
+    expect(await setup.frame()).not.toContain(fa.check)
     await act(async () => setup.mockInput.pressKey(' '))
-    expect(await setup.frame()).toContain(icons.check)
+    expect(await setup.frame()).toContain(fa.check)
   } finally {
     setup.destroy()
   }
@@ -128,15 +129,15 @@ test('controlled owners can reject changes, replace state, and accept later prop
   try {
     await act(async () => setup.mockInput.pressKey(' '))
     expect(changes).toEqual([true])
-    expect(await setup.frame()).not.toContain(icons.check)
+    expect(await setup.frame()).not.toContain(fa.check)
     await act(async () => replace('indeterminate'))
     expect(changes).toEqual([true])
-    expect(await setup.frame()).toContain(icons.minus)
+    expect(await setup.frame()).toContain(fa.minus)
     accept = true
     await act(async () => setup.mockInput.pressKey(' '))
-    expect(await setup.frame()).toContain(icons.check)
+    expect(await setup.frame()).toContain(fa.check)
     await act(async () => setup.mockInput.pressKey(' '))
-    expect(await setup.frame()).not.toContain(icons.check)
+    expect(await setup.frame()).not.toContain(fa.check)
     expect(changes).toEqual([true, true, false])
   } finally {
     setup.destroy()
@@ -156,13 +157,13 @@ test('defaultChecked only initializes once, and indeterminate activates to check
   }
   const setup = await render(<Fixture />)
   try {
-    expect(await setup.frame()).toContain(icons.minus)
+    expect(await setup.frame()).toContain(fa.minus)
     await act(async () => setup.mockInput.pressKey(' '))
-    expect(await setup.frame()).toContain(icons.check)
+    expect(await setup.frame()).toContain(fa.check)
     await act(async () => setup.mockInput.pressKey(' '))
     await act(async () => update())
-    expect(await setup.frame()).not.toContain(icons.check)
-    expect(await setup.frame()).not.toContain(icons.minus)
+    expect(await setup.frame()).not.toContain(fa.check)
+    expect(await setup.frame()).not.toContain(fa.minus)
   } finally {
     setup.destroy()
   }
@@ -225,11 +226,11 @@ test('a standalone checkbox requires no visible label and has a compact hit targ
   try {
     expect(setup.node().width).toBe(3)
     expect(ref.current?.label).toBe('Select row')
-    expect(await setup.frame()).toContain(icons.check)
+    expect(await setup.frame()).toContain(fa.check)
     await act(async () =>
       setup.mockMouse.click(setup.node().screenX + 1, setup.node().screenY),
     )
-    expect(await setup.frame()).not.toContain(icons.check)
+    expect(await setup.frame()).not.toContain(fa.check)
   } finally {
     setup.destroy()
   }
@@ -259,7 +260,7 @@ test('disabled checkboxes keep their state but cannot focus or toggle', async ()
     })
     expect(node.focused).toBe(false)
     expect(changes).toBe(0)
-    expect(await setup.frame()).toContain(icons.check)
+    expect(await setup.frame()).toContain(fa.check)
     expect(await setup.frame()).not.toContain('┌')
   } finally {
     setup.destroy()
@@ -302,7 +303,10 @@ test.each([
   'checkbox gallery supports controlled and grouped changes at %sx%s',
   async (width, height) => {
     const setup = await testRender(
-      <RouterView store={createNavigationStore('/gallery/checkbox')} />,
+      <RouterView
+        manifest={routeManifest}
+        store={createNavigationStore('/gallery/checkbox')}
+      />,
       { width, height, kittyKeyboard: true },
     )
     try {

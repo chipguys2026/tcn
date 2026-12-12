@@ -16,9 +16,27 @@ For an existing React/OpenTUI project:
 tcn init --cwd ../existing-app
 ```
 
-When `package.json` exists, TCN creates its configuration and adopts complete component dependency graphs already present. It preserves application source and `package.json`. It does not add the starter's router, screens or TypeScript configuration. Set up [paths and aliases](configuration.md) before installing components.
+When `package.json` exists and no root is specified, TCN creates its configuration and adopts complete component dependency graphs already present. It preserves application source and `package.json`. It does not add the starter's router, screens or TypeScript configuration. Set up [paths and aliases](configuration.md) before installing components.
 
 Reinitializing an existing TCN configuration requires `--force`. It preserves installed baselines and does not upgrade application architecture.
+
+## Application and project commands
+
+```sh
+tcn init --root src/tui --alias @tui
+tcn typegen
+tcn dev --path /gallery
+tcn build
+tcn start
+```
+
+In a host, explicit `--root` adds source, missing dependencies and `dev:tui`, `build:tui`, `start:tui`, `typegen:tui` scripts. Existing script values take precedence. If the host TypeScript project includes TUI files, initialization adds the TUI root to `exclude` and copies host aliases into the scoped config. Preview this with `--dry-run`. See [embedded TypeScript](configuration.md#embedded-typescript).
+
+Use `--no-router` for components only. Application commands resolve `tcn-router/tooling` from the project and use Bun. Import `useRouter` and other hooks from `tcn-router/navigation`, `Link` from `tcn-router/link` and runtime types from `tcn-router`. Standalone scripts `dev`, `build` and `start` call the corresponding `tcn` commands.
+
+`init --preset b27GcrRo` uses the default shadcn preset. `tcn theme apply --preset <code>` changes the light and dark colors, preserving control defaults. The bundled V1/V2 tables convert OKLCH to sRGB hex (including alpha) offline. Only preset codes are accepted. A UI-only project saves the preset until a component needs the palette.
+
+`init` installs `.agents/skills/tcn/` at the project root unless passed `--no-skills`. Use `tcn skills add`, `tcn skills update` or `tcn skills remove`. Edited files block conflicting updates and removal. Review plans with `--dry-run`.
 
 ## List available components
 

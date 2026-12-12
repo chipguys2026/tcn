@@ -7,7 +7,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
-import { overlayRect } from '@/lib/ui/overlay'
+import { overlayRect } from '@/lib/ui/overlay/overlay'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
 
 test('tooltip remains open under a stationary pointer near the top edge', async () => {

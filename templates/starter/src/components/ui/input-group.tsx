@@ -16,7 +16,7 @@ import {
 } from 'react'
 import { EditorGroupContext } from '@/lib/ui/editor-group'
 import { getFocusCoordinator } from '@/lib/ui/focus/coordinator'
-import { createFocusRing } from '@/lib/ui/focus-ring'
+import { createFocusRing } from '@/lib/ui/focus/focus-ring'
 import { PartBox, PartText } from '@/lib/ui/parts'
 import { useComponentStyles } from '@/lib/ui/style-review'
 import { inputGroupDefaults } from '@/lib/ui/styles'

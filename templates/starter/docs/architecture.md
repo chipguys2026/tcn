@@ -4,7 +4,7 @@ The application runs on Bun with React and OpenTUI. Screens compose local UI com
 
 ## Application lifecycle
 
-`src/main.tsx` creates the native renderer and React root. It mounts an outer application error boundary and RouterView. Shutdown unmounts React before destroying the renderer. Ctrl+C exits the application.
+`start()` from `tcn-router` creates the native renderer and React root. It mounts an outer application error boundary and RouterView. Shutdown unmounts React before destroying the renderer. Ctrl+C exits the application.
 
 The root route layout supplies the dark theme, a FocusScope and a full-terminal application background. Feature screens inherit these foundations and can introduce local theme/focus scopes for examples.
 
@@ -22,7 +22,7 @@ Route modules under `app/` implement screens and compose feature-owned component
 
 - `app` imports features and application foundations.
 - Features import `components/ui`, `lib/ui` and router APIs.
-- Gallery and Tweak both use `components/shared/component-demos`; neither imports the other's internals.
+- Gallery and Tweak both use `components/demo-*.tsx`; neither imports the other's internals.
 - Reusable UI and `lib/ui` do not import features or read design files.
 - Features do not import routes. Prefer composition in a route over cross-feature internal imports; document a public module when a feature dependency is necessary.
 - Tests can exercise any of these boundaries.
@@ -56,7 +56,7 @@ Reusable controls share activation, focus, layout and overlay systems. When main
 | Floating surfaces | Dialog, AlertDialog, Sheet, Popover and anchored popups share overlay placement and focus restoration. Portals preserve React context. |
 | Menus | DropdownMenu, ContextMenu and Menubar share the menu engine while keeping family contexts separate. Menubar adds nested submenus. |
 | Editors and composition | Input Group composes the native Input/Textarea controls; Field and other passive parts share layout/text helpers. |
-| Appearance | `lib/ui/styles.ts` supplies palettes and defaults. Badge and Kbd share pill geometry; Badge uses Button's semantic variant colors. |
+| Appearance | `lib/ui/theme/colors.ts` supplies palettes; `lib/ui/styles.ts` supplies defaults. Badge and Kbd share pill geometry; Badge uses Button's semantic variant colors. |
 | Renderer lifecycle | Spinner uses the renderer clock. Shared integrations clean up with the renderer or React owner. |
 
 Auto-sized popups participate in native layout before becoming visible. Resize hooks settle dimensions and placement before paint; focus enters once the popup is ready. Backdrop dimming starts when the popup opens and remains stable during measurement.
@@ -67,4 +67,4 @@ Only Tweak reads or writes `design/`. Its draft/export documents are proposals f
 
 Tweak mounts the optional preview adapter for part observation and overrides. Customize application screens through documented component props and source defaults; see [styling](styling.md).
 
-The editor screen is `src/app/tweak/page.tsx`. Its feature separates part previews (`components`), document validation (`schemas`), editing state and persistence sessions (`stores`), and filesystem access/export (`api`). Gallery and Tweak use `components/shared/component-demos` for the shared catalog and examples. The `styleSource` and `stylePart` identifiers associate rendered parts with Tweak's observations and overrides.
+The editor screen is `src/app/tweak/page.tsx`. Its feature separates part previews (`components`), document validation (`schemas`), editing state and persistence sessions (`stores`), and filesystem access/export (`api`). Gallery and Tweak use `components/demo-*.tsx` for the shared catalog and examples. The `styleSource` and `stylePart` identifiers associate rendered parts with Tweak's observations and overrides.

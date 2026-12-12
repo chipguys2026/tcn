@@ -1,0 +1,32 @@
+{
+  "name": "tcn-router",
+  "version": "0.4.0",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./navigation": "./src/runtime/context.tsx",
+    "./link": "./src/runtime/link.tsx",
+    "./tooling": "./src/tooling/index.ts"
+  },
+  "peerDependencies": {
+    "@opentui/core": "^0.8.1",
+    "@opentui/react": "^0.8.1",
+    "react": "^19.3.1"
+  },
+  "dependencies": {
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@opentui/core": "^0.8.1",
+    "@opentui/react": "^0.8.1",
+    "react": "^19.3.1",
+    "zustand": "^5.0.0",
+    "@types/react": "^19.0.0"
+  }
+}

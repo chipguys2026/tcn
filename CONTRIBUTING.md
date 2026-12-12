@@ -22,7 +22,7 @@ bun run dev
 
 ## Make a change
 
-- Change CLI behavior in `src/` and integration coverage in `tests/`.
+- Change CLI behavior in `packages/tcn/src/` and integration coverage in `packages/tcn/tests/`.
 - Change component source in `templates/starter/src/components/ui` and shared foundations in `templates/starter/src/lib/ui`.
 - Keep component documentation and Gallery examples aligned with the implementation. Follow the [starter contribution guide](templates/starter/CONTRIBUTING.md) for interaction and styling changes.
 - Edit registry source through the template. `registry/index.json` and `dist/` are generated.

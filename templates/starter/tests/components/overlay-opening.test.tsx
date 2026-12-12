@@ -17,7 +17,7 @@ import {
   MenubarTrigger,
 } from '@/components/ui/menubar'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
-import { Overlay } from '@/lib/ui/overlay'
+import { Overlay } from '@/lib/ui/overlay/overlay'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
 
 function all(node: Renderable): Renderable[] {

@@ -6,9 +6,9 @@ import {
 } from '@opentui/core'
 import { testRender } from '@opentui/react/test-utils'
 import { act } from 'react'
-import { DialogDemo } from '@/components/shared/component-demos/examples/dialog'
+import { DialogDemo } from '@/components/demo-dialog'
 import { FocusScope } from '@/lib/ui/focus/focus-scope'
-import { icons } from '@/lib/ui/icons'
+import { fa } from '@/lib/ui/nerd-fonts/sets/fa'
 import { ThemeProvider } from '@/lib/ui/theme/provider'
 
 for (const theme of ['light', 'dark'] as const) {
@@ -51,8 +51,8 @@ for (const theme of ['light', 'dark'] as const) {
       expect(panel.height).toBeLessThanOrEqual(9)
       expect(panel.width).toBeLessThanOrEqual(28)
       const lines = setup.captureCharFrame().split('\n')
-      const y = lines.findIndex((line) => line.includes(icons.close))
-      const x = lines[y]?.indexOf(icons.close) ?? -1
+      const y = lines.findIndex((line) => line.includes(fa.xmark))
+      const x = lines[y]?.indexOf(fa.xmark) ?? -1
       expect(x).toBeGreaterThanOrEqual(0)
       const close = descendants(panel).find(
         (node) =>
@@ -65,7 +65,7 @@ for (const theme of ['light', 'dark'] as const) {
       expect(Boolean(close)).toBe(true)
       await act(async () => setup.mockMouse.click(x - 1, y))
       await act(async () => setup.renderOnce())
-      expect(setup.captureCharFrame()).not.toContain(icons.close)
+      expect(setup.captureCharFrame()).not.toContain(fa.xmark)
     } finally {
       act(() => setup.renderer.destroy())
     }

@@ -30,7 +30,7 @@ import { Button } from '@/components/ui/button'
 
 ## API
 
-Empty Media accepts a built-in icon alias or a typed glyph from an installed Nerd Fonts set. See [icons](../icons.md).
+Empty Media accepts a typed glyph from an installed Nerd Fonts set. See [icons](../icons.md).
 
 Exports: `Empty`, `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyContent`.
 
@@ -38,7 +38,7 @@ Exports: `Empty`, `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription`,
 | --- | --- |
 | Empty | `PropsWithChildren` |
 | EmptyHeader | `PropsWithChildren` |
-| EmptyMedia | `{ icon: IconValue }` |
+| EmptyMedia | `{ icon: IconGlyph }` |
 | EmptyTitle | `{ children: string }` |
 | EmptyDescription | `{ children: string }` |
 | EmptyContent | `PropsWithChildren` |
